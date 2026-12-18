@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="es-ES" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier de Educación Física Inclusiva — 30 Actividades</title>
+<meta name="description" content="Dossier interactivo y accesible con 30 actividades de Educación Física inclusiva para Educación Primaria (Bloques 1 a 6 y Cuento motor adaptado para alumnado con TEA).">
+<style>
+  /* ================= VARIABLES Y TEMAS ================= */
+  :root {
+    --font-scale: 1;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f6;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #dbe3ec;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, .08), 0 4px 10px -4px rgba(15, 23, 42, .05);
+    --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, .22);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --focus: #2563eb;
+
+    /* Colores por bloque */
+    --c-fuerza: #c2410c;
+    --c-fuerza-bg: #fff7ed;
+    --c-resistencia: #0369a1;
+    --c-resistencia-bg: #f0f9ff;
+    --c-velocidad: #b45309;
+    --c-velocidad-bg: #fffbeb;
+    --c-adm: #7e22ce;
+    --c-adm-bg: #faf5ff;
+    --c-equilibrio: #0f766e;
+    --c-equilibrio-bg: #f0fdfa;
+    --c-coordinacion: #be123c;
+    --c-coordinacion-bg: #fff1f2;
+
+    /* Color protagonista Cuento motor */
+    --c-story: #166534;
+    --c-story-dark: #14532d;
+    --c-story-bg: #f0fdf4;
+    --c-gold: #d97706;
+    --c-gold-bg: #fef3c7;
+
+    /* Discapacidad */
+    --d-visual: #1d4ed8; --d-visual-bg: #eff6ff;
+    --d-motora: #0f766e; --d-motora-bg: #f0fdfa;
+    --d-auditiva: #9333ea; --d-auditiva-bg: #faf5ff;
+    --d-intelectual: #c2410c; --d-intelectual-bg: #fff7ed;
+    --d-tea: #047857; --d-tea-bg: #ecfdf5;
+
+    /* DUA */
+    --u-rep: #1e40af; --u-rep-bg: #dbeafe;
+    --u-acc: #065f46; --u-acc-bg: #d1fae5;
+    --u-imp: #92400e; --u-imp-bg: #fef3c7;
+
+    /* ACS vs Acceso */
+    --acs-yes: #9a3412; --acs-yes-bg: #ffedd5; --acs-yes-border: #fdba74;
+    --acs-no: #166534; --acs-no-bg: #dcfce7; --acs-no-border: #86efac;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #19243d;
+    --surface-3: #1e2c4a;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border: #2a3958;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .35);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, .4);
+    --shadow-lg: 0 24px 52px rgba(0, 0, 0, .6);
+    --focus: #60a5fa;
+
+    --c-fuerza-bg: #431407;
+    --c-resistencia-bg: #082f49;
+    --c-velocidad-bg: #451a03;
+    --c-adm-bg: #3b0764;
+    --c-equilibrio-bg: #042f2e;
+    --c-coordinacion-bg: #4c0519;
+
+    --c-story: #4ade80;
+    --c-story-dark: #14532d;
+    --c-story-bg: #052e16;
+    --c-gold: #fbbf24;
+    --c-gold-bg: #451a03;
+
+    --d-visual: #93c5fd; --d-visual-bg: #172554;
+    --d-motora: #5eead4; --d-motora-bg: #042f2e;
+    --d-auditiva: #d8b4fe; --d-auditiva-bg: #3b0764;
+    --d-intelectual: #fdba74; --d-intelectual-bg: #431407;
+    --d-tea: #6ee7b7; --d-tea-bg: #022c22;
+
+    --u-rep: #93c5fd; --u-rep-bg: #1e3a8a;
+    --u-acc: #6ee7b7; --u-acc-bg: #064e3b;
+    --u-imp: #fcd34d; --u-imp-bg: #78350f;
+
+    --acs-yes: #fdba74; --acs-yes-bg: #431407; --acs-yes-border: #c2410c;
+    --acs-no: #86efac; --acs-no-bg: #052e16; --acs-no-border: #15803d;
+  }
+
+  /* ================= RESET Y BASE ================= */
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
+  button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 9999;
+    background: var(--focus); color: #fff; padding: .6rem 1rem; border-radius: 0 0 8px 0;
+    text-decoration: none; font-weight: 600;
+  }
+  .skip-link:focus { left: 0; }
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* ================= BARRA SUPERIOR FIJA ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="dark"] .topbar { background: rgba(19, 28, 49, .92); }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: .2rem .3rem;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #0369a1, #166534);
+    color: #fff; font-weight: 800; font-size: .95rem;
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: .98rem; line-height: 1.15; display: block; color: var(--text); }
+  .brand-sub { font-size: .72rem; color: var(--text-muted); display: block; }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38rem;
+    padding: .46rem .85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-3); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-story {
+    background: linear-gradient(135deg, #166534, #15803d);
+    color: #fff;
+    border-color: #14532d;
+    box-shadow: 0 2px 8px rgba(22, 101, 52, .28);
+  }
+  .btn-story:hover { background: linear-gradient(135deg, #14532d, #166534); }
+  .btn-primary {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  [data-theme="dark"] .btn-primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  .btn-primary:hover { opacity: .92; }
+  .btn-icon {
+    padding: .42rem .6rem;
+    min-width: 34px;
+    font-size: .82rem;
+  }
+  .font-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .font-group button {
+    border: 0; background: none; padding: .4rem .6rem; cursor: pointer;
+    font-size: .8rem; font-weight: 700; color: var(--text);
+  }
+  .font-group button:hover { background: var(--surface-3); }
+  .font-group button + button { border-left: 1px solid var(--border); }
+
+  /* ================= PORTADA / HERO ================= */
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #115e59 52%, #14532d 100%);
+    color: #ffffff;
+    padding: 2.3rem 0 2.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -90px; top: -90px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, .22), transparent 68%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .28);
+    padding: .28rem .8rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    margin-bottom: .85rem;
+  }
+  .hero h1 {
+    margin: 0 0 .65rem;
+    font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+    line-height: 1.15;
+    font-weight: 850;
+    max-width: 24ch;
+  }
+  .hero p {
+    margin: 0 0 1.45rem;
+    font-size: 1rem;
+    max-width: 68ch;
+    color: rgba(255, 255, 255, .92);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .8rem;
+    max-width: 820px;
+  }
+  .stat-card {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 14px;
+    padding: .85rem 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .stat-num {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 850;
+    line-height: 1.1;
+    color: #fde68a;
+  }
+  .stat-lbl {
+    font-size: .79rem;
+    color: rgba(255, 255, 255, .92);
+    font-weight: 600;
+  }
+
+  /* ================= BANNER PROTAGONISTA ACT. 30 ================= */
+  .main-section { padding: 1.6rem 0 3.2rem; }
+  .story-banner {
+    background: linear-gradient(135deg, #14532d 0%, #166534 62%, #1e4d2b 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 20px;
+    color: #fff;
+    padding: 1.4rem;
+    box-shadow: 0 16px 36px -12px rgba(20, 83, 45, .38);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.4rem;
+    align-items: center;
+    margin-bottom: 1.65rem;
+  }
+  @media (max-width: 860px) {
+    .story-banner { grid-template-columns: 1fr; }
+  }
+  .story-badge-row {
+    display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .65rem;
+  }
+  .pill-gold {
+    background: #fbbf24; color: #451a03;
+    padding: .24rem .7rem; border-radius: 999px;
+    font-size: .74rem; font-weight: 800; letter-spacing: .02em;
+  }
+  .pill-glass {
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    padding: .24rem .7rem; border-radius: 999px;
+    font-size: .74rem; font-weight: 700;
+  }
+  .story-banner h2 {
+    margin: 0 0 .45rem;
+    font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+    line-height: 1.18;
+    font-weight: 850;
+  }
+  .story-banner p {
+    margin: 0 0 1rem;
+    font-size: .94rem;
+    color: rgba(255, 255, 255, .92);
+  }
+  .story-cta-row {
+    display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-bottom: .9rem;
+  }
+  .btn-gold {
+    background: #fbbf24; color: #451a03; border: 1px solid #d97706;
+    font-weight: 800; padding: .6rem 1.15rem; font-size: .92rem;
+  }
+  .btn-gold:hover { background: #fcd34d; }
+  .btn-ghost-light {
+    background: rgba(255, 255, 255, .14); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .36);
+    font-size: .8rem; padding: .35rem .72rem;
+  }
+  .btn-ghost-light:hover { background: rgba(255, 255, 255, .24); }
+  .story-preview-frame {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(251, 191, 36, .6);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  .story-preview-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .25s ease;
+  }
+  .story-preview-frame:hover img { transform: scale(1.025); }
+  .story-preview-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(transparent, rgba(15, 23, 42, .82));
+    color: #fff; padding: .9rem .8rem .55rem;
+    font-size: .78rem; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ================= PANEL DE BÚSQUEDA Y FILTROS ================= */
+  .filters-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.35rem;
+  }
+  .search-row {
+    display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
+    margin-bottom: .9rem;
+  }
+  .search-box {
+    flex: 1 1 280px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: .68rem 1rem .68rem 2.55rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .95rem;
+  }
+  .search-box .search-ico {
+    position: absolute; left: .85rem; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); pointer-events: none; font-size: 1rem;
+  }
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: .7rem;
+  }
+  .filter-field label {
+    display: block;
+    font-size: .74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-muted);
+    margin-bottom: .28rem;
+  }
+  .filter-field select {
+    width: 100%;
+    padding: .52rem .7rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .88rem;
+  }
+  .results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin: .95rem 0 1rem;
+  }
+  .results-count {
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .results-count span { color: var(--c-resistencia); }
+  [data-theme="dark"] .results-count span { color: #60a5fa; }
+
+  /* ================= TARJETA ANCHA ACT. 30 EN LISTADO ================= */
+  .story-list-card {
+    background: var(--surface);
+    border: 2px solid var(--c-story);
+    border-left: 8px solid #d97706;
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.15rem;
+    align-items: center;
+    margin-bottom: 1.35rem;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .story-list-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  @media (max-width: 760px) { .story-list-card { grid-template-columns: 1fr; } }
+  .story-list-thumb {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .story-list-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ================= CUADRÍCULA UNIFORME ACT. 1–29 ================= */
+  .section-heading {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: .5rem; flex-wrap: wrap; margin: .25rem 0 .85rem;
+  }
+  .section-heading h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .section-heading small { color: var(--text-muted); font-size: .84rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #94a3b8;
+  }
+  .card-stripe { height: 5px; width: 100%; flex-shrink: 0; }
+  .card-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #f1f5f9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .card-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .25s ease;
+  }
+  .card:hover .card-thumb img { transform: scale(1.03); }
+  .card-num-chip {
+    position: absolute; top: .6rem; left: .6rem;
+    background: rgba(15, 23, 42, .86);
+    color: #fff;
+    font-size: .74rem; font-weight: 800;
+    padding: .22rem .58rem; border-radius: 999px;
+    letter-spacing: .02em;
+  }
+  .card-body {
+    padding: .95rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: .52rem;
+  }
+  .card-meta-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: .4rem; font-size: .75rem; font-weight: 700;
+  }
+  .card-block-label {
+    padding: .16rem .55rem; border-radius: 999px;
+    font-weight: 800; font-size: .72rem;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+  }
+  .card-info-line {
+    display: flex; gap: .75rem; flex-wrap: wrap;
+    font-size: .8rem; color: var(--text-muted); font-weight: 600;
+  }
+  .card-tags {
+    margin-top: auto;
+    display: flex; flex-wrap: wrap; gap: .38rem;
+    padding-top: .35rem;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .2rem .55rem;
+    border-radius: 8px;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .tag-acs { background: var(--acs-yes-bg); color: var(--acs-yes); border: 1px solid var(--acs-yes-border); }
+  .tag-acceso { background: var(--acs-no-bg); color: var(--acs-no); border: 1px solid var(--acs-no-border); }
+
+  /* Bloques color classes */
+  .blk-fuerza { background: var(--c-fuerza); }
+  .blk-resistencia { background: var(--c-resistencia); }
+  .blk-velocidad { background: var(--c-velocidad); }
+  .blk-adm { background: var(--c-adm); }
+  .blk-equilibrio { background: var(--c-equilibrio); }
+  .blk-coordinacion { background: var(--c-coordinacion); }
+
+  .blk-pill-fuerza { color: var(--c-fuerza); background: var(--c-fuerza-bg); }
+  .blk-pill-resistencia { color: var(--c-resistencia); background: var(--c-resistencia-bg); }
+  .blk-pill-velocidad { color: var(--c-velocidad); background: var(--c-velocidad-bg); }
+  .blk-pill-adm { color: var(--c-adm); background: var(--c-adm-bg); }
+  .blk-pill-equilibrio { color: var(--c-equilibrio); background: var(--c-equilibrio-bg); }
+  .blk-pill-coordinacion { color: var(--c-coordinacion); background: var(--c-coordinacion-bg); }
+
+  .disc-Visual { color: var(--d-visual); background: var(--d-visual-bg); }
+  .disc-Motora { color: var(--d-motora); background: var(--d-motora-bg); }
+  .disc-Auditiva { color: var(--d-auditiva); background: var(--d-auditiva-bg); }
+  .disc-Intelectual { color: var(--d-intelectual); background: var(--d-intelectual-bg); }
+  .disc-TEA { color: var(--d-tea); background: var(--d-tea-bg); }
+
+  .dua-Representación { color: var(--u-rep); background: var(--u-rep-bg); }
+  .dua-Acción { color: var(--u-acc); background: var(--u-acc-bg); }
+  .dua-Implicación { color: var(--u-imp); background: var(--u-imp-bg); }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  /* ================= MODALES (SEGUROS EN IFRAME) ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, .68);
+    backdrop-filter: blur(3px);
+    display: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.2rem .85rem;
+  }
+  .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-dialog {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 980px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    margin: auto 0;
+    border: 1px solid var(--border);
+  }
+  .modal-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .modal-header.story-hdr {
+    background: linear-gradient(135deg, #14532d, #166534);
+    color: #fff;
+    border-bottom: 3px solid #f59e0b;
+  }
+  .modal-header h2 { margin: .25rem 0 0; font-size: clamp(1.18rem, 2.2vw, 1.55rem); line-height: 1.2; }
+  .modal-close {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border);
+    width: 38px; height: 38px; border-radius: 50%;
+    font-size: 1.25rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    display: grid; place-items: center;
+  }
+  .modal-close:hover { background: var(--surface-3); }
+  .modal-body { padding: 1.3rem 1.35rem; }
+  .modal-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: .65rem; flex-wrap: wrap;
+    padding: .95rem 1.35rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  /* Layout ficha detallada */
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: .65rem;
+    margin-bottom: 1.15rem;
+  }
+  .meta-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: .62rem .8rem;
+  }
+  .meta-item .m-lbl {
+    font-size: .7rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--text-muted); display: block;
+  }
+  .meta-item .m-val { font-size: .9rem; font-weight: 700; display: block; margin-top: .1rem; }
+
+  .detail-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.15rem;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .detail-top-grid { grid-template-columns: 1fr; } }
+
+  .fig-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .fig-btn {
+    border: 0; padding: 0; background: #fff; width: 100%; cursor: zoom-in;
+    display: block; position: relative;
+  }
+  .fig-btn img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+  .fig-zoom-hint {
+    position: absolute; bottom: .55rem; right: .55rem;
+    background: rgba(15, 23, 42, .8); color: #fff;
+    padding: .25rem .6rem; border-radius: 999px; font-size: .74rem; font-weight: 700;
+  }
+  .fig-cap { padding: .5rem .75rem; font-size: .78rem; color: var(--text-muted); }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: .85rem 1rem;
+    margin-bottom: .8rem;
+  }
+  .info-box h3 {
+    margin: 0 0 .35rem; font-size: .82rem; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--text-muted); font-weight: 800;
+  }
+  .info-box p { margin: 0; font-size: .94rem; }
+
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: .85rem;
+    margin-bottom: 1rem;
+  }
+  .hl-card {
+    border-radius: 14px;
+    padding: .95rem 1.05rem;
+    border: 2px solid transparent;
+  }
+  .hl-card h3 { margin: 0 0 .35rem; font-size: .79rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 850; }
+  .hl-card .hl-pill {
+    display: inline-block; padding: .18rem .58rem; border-radius: 999px;
+    font-size: .76rem; font-weight: 800; margin-bottom: .4rem;
+    background: rgba(255, 255, 255, .65);
+  }
+  [data-theme="dark"] .hl-card .hl-pill { background: rgba(15, 23, 42, .45); }
+  .hl-dua-rep { background: var(--u-rep-bg); border-color: #60a5fa; color: var(--text); }
+  .hl-dua-acc { background: var(--u-acc-bg); border-color: #34d399; color: var(--text); }
+  .hl-dua-imp { background: var(--u-imp-bg); border-color: #fbbf24; color: var(--text); }
+  .hl-acs-no { background: var(--acs-no-bg); border-color: var(--acs-no-border); color: var(--text); }
+  .hl-acs-yes { background: var(--acs-yes-bg); border-color: var(--acs-yes-border); color: var(--text); }
+
+  .detail-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+  }
+  @media (max-width: 740px) { .detail-sections { grid-template-columns: 1fr; } }
+
+  .var-list { margin: .25rem 0 0; padding-left: 1.2rem; }
+  .var-list li { margin-bottom: .35rem; font-size: .93rem; }
+
+  /* ================= PESTAÑAS CUENTO MOTOR (ACT. 30) ================= */
+  .stepper {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .8rem;
+  }
+  .step-tab {
+    flex: 1 1 130px;
+    display: flex; align-items: center; gap: .45rem;
+    padding: .55rem .7rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s ease;
+  }
+  .step-tab:hover { background: var(--surface-3); }
+  .step-tab[aria-selected="true"] {
+    background: var(--c-story-dark);
+    color: #fff;
+    border-color: #f59e0b;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, .28);
+  }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(22, 101, 52, .12); color: var(--c-story);
+    font-size: .75rem; font-weight: 850; flex-shrink: 0;
+  }
+  .step-tab[aria-selected="true"] .step-num { background: #fbbf24; color: #451a03; }
+  .story-progress {
+    height: 6px; border-radius: 999px; background: var(--surface-3);
+    overflow: hidden; margin-bottom: 1.1rem;
+  }
+  .story-progress-bar {
+    height: 100%; background: linear-gradient(90deg, #166534, #f59e0b);
+    transition: width .25s ease;
+  }
+  .tea-list { margin: .35rem 0 0; padding-left: 1.2rem; }
+  .tea-list li { margin-bottom: .35rem; font-size: .93rem; }
+  .story-big-fig {
+    background: #fff; border: 2px solid var(--c-story); border-radius: 16px;
+    overflow: hidden; margin-top: .85rem;
+  }
+  .story-tea-box {
+    background: var(--d-tea-bg);
+    border: 1px solid var(--d-tea);
+    border-radius: 14px;
+    padding: .9rem 1.05rem;
+    margin-top: .8rem;
+  }
+  .story-tea-box h3 { color: var(--d-tea); margin: 0 0 .35rem; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* ================= LIGHTBOX ================= */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 350;
+    background: rgba(2, 6, 23, .92);
+    display: none;
+    overflow-y: auto;
+    padding: 1.2rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(1150px, 96vw);
+    max-height: 82vh;
+    width: auto; height: auto;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+  }
+  .lightbox-caption {
+    color: #f8fafc; font-size: .92rem; text-align: center; max-width: 78ch;
+  }
+  .lightbox-close {
+    position: fixed; top: .9rem; right: .9rem;
+    background: #fff; color: #0f172a; border: 0;
+    width: 42px; height: 42px; border-radius: 50%;
+    font-size: 1.4rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+    z-index: 360;
+  }
+
+  /* ================= FOOTER ================= */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.35rem 0;
+    color: var(--text-muted);
+    font-size: .83rem;
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: .75rem; flex-wrap: wrap;
+  }
+
+  /* ================= IMPRESIÓN / PDF ================= */
+  @media print {
+    .topbar, .filters-panel, .story-banner, .modal-footer, .modal-close,
+    .fig-zoom-hint, .stepper, .story-progress, .lightbox, footer, .no-print {
+      display: none !important;
+    }
+    body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+    .hero { background: none !important; color: #000 !important; padding: .5rem 0 !important; border-bottom: 2px solid #000; }
+    .hero p, .stat-lbl, .stat-num { color: #000 !important; }
+    .stat-card { border: 1px solid #999 !important; background: none !important; }
+    .card { break-inside: avoid; box-shadow: none !important; border: 1px solid #aaa !important; }
+    body.has-modal-open > :not(.modal-backdrop.open) { display: none !important; }
+    .modal-backdrop.open {
+      position: static !important; background: #fff !important;
+      display: block !important; padding: 0 !important; overflow: visible !important;
+    }
+    .modal-dialog { max-width: 100% !important; box-shadow: none !important; border: 0 !important; }
+    .modal-header.story-hdr { background: #fff !important; color: #000 !important; border-bottom: 2px solid #166534 !important; }
+    .info-box, .hl-card, .meta-item, .story-tea-box { break-inside: avoid; border-color: #999 !important; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<!-- BARRA SUPERIOR FIJA -->
+<header class="topbar" role="banner">
+  <div class="container topbar-inner">
+    <button type="button" class="brand" id="btnTop" aria-label="Volver al inicio del dossier">
+      <span class="brand-badge" aria-hidden="true">EF</span>
+      <span>
+        <span class="brand-title">Dossier EF Inclusiva</span>
+        <span class="brand-sub">Educación Primaria · 30 actividades</span>
+      </span>
+    </button>
+    <nav class="nav-actions" aria-label="Navegación y accesibilidad">
+      <button type="button" class="btn btn-story" id="btnNavStory" aria-label="Abrir la Actividad 30: Cuento motor">⭐ Cuento motor</button>
+      <button type="button" class="btn" id="btnNavGrid">Actividades (1–29)</button>
+      <div class="font-group" role="group" aria-label="Ajustar tamaño del texto">
+        <button type="button" id="btnFontDec" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" id="btnFontReset" aria-label="Tamaño de texto normal">A</button>
+        <button type="button" id="btnFontInc" aria-label="Aumentar tamaño de texto">A+</button>
+      </div>
+      <button type="button" class="btn btn-icon" id="btnTheme" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">🌙</button>
+      <button type="button" class="btn btn-primary" id="btnPrint" aria-label="Imprimir o guardar en PDF">🖨️ Imprimir / PDF</button>
+    </nav>
+  </div>
+</header>
+
+<!-- PORTADA / CABECERA -->
+<section class="hero" id="hero-section">
+  <div class="container">
+    <div class="hero-kicker">Educación Física Inclusiva · Educación Primaria</div>
+    <h1>Dossier completo de 30 actividades inclusivas</h1>
+    <p>Colección estructurada en 6 bloques de capacidades condicionales y perceptivo-motrices (Actividades 1–29) junto al proyecto estrella de sesión completa: el cuento motor <strong>«Caperucita Roja y el bosque mágico»</strong> (Actividad 30), adaptado para alumnado con TEA. Cada ficha integra su ilustración original, un único principio DUA y la distinción clara entre adaptaciones de acceso/enseñanza y ACS.</p>
+    <div class="stats-grid" id="dynamicStats" aria-label="Resumen numérico del dossier"></div>
+  </div>
+</section>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="main-section" id="main-content">
+  <div class="container">
+
+    <!-- BANNER PROTAGONISTA ACTIVIDAD 30 -->
+    <section class="story-banner" id="story-banner" aria-labelledby="story-banner-title">
+      <div>
+        <div class="story-badge-row">
+          <span class="pill-gold">⭐ Proyecto estrella · Actividad 30</span>
+          <span class="pill-glass">Sesión completa · 45-50 min aprox.</span>
+          <span class="pill-glass">TEA · 3.º Primaria</span>
+        </div>
+        <h2 id="story-banner-title">Caperucita Roja y el bosque mágico (Cuento motor)</h2>
+        <p>Recorrido interactivo paso a paso con agenda visual inicial, tres escenas motrices («El camino del bosque», «El río encantado» y «La casa de la abuela») y cierre de vuelta a la calma. Incluye sus 5 ilustraciones originales ampliables y las adaptaciones metodológicas para alumnado con TEA.</p>
+        <div class="story-cta-row">
+          <button type="button" class="btn btn-gold" id="btnOpenStoryMain">Abrir cuento motor interactivo →</button>
+        </div>
+        <div class="story-cta-row" aria-label="Acceso directo a escenas del cuento motor">
+          <button type="button" class="btn btn-ghost-light" data-story-step="0">1. Datos y TEA</button>
+          <button type="button" class="btn btn-ghost-light" data-story-step="1">2. Agenda visual</button>
+          <button type="button" class="btn btn-ghost-light" data-story-step="2">3. Escena 1</button>
+          <button type="button" class="btn btn-ghost-light" data-story-step="3">4. Escena 2</button>
+          <button type="button" class="btn btn-ghost-light" data-story-step="4">5. Escena 3</button>
+          <button type="button" class="btn btn-ghost-light" data-story-step="5">6. Cierre</button>
+        </div>
+      </div>
+      <div class="story-preview-frame" id="storyBannerImgBtn" role="button" tabindex="0" aria-label="Abrir presentación y agenda visual de la Actividad 30">
+        <img id="storyBannerImg" src="" alt="Secuencia visual inicial y agenda del cuento motor Caperucita Roja y el bosque mágico (Actividad 30).">
+        <div class="story-preview-cap">
+          <span>Agenda visual + 4 escenas ilustradas</span>
+          <span>Explorar ↗</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSCADOR Y FILTROS -->
+    <section class="filters-panel" id="filters-panel" aria-label="Buscador y filtros combinables">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <label for="searchInput" class="sr-only">Buscar actividades</label>
+          <input type="search" id="searchInput" placeholder="Buscar por título, objetivo, material, contenido, discapacidad o palabra clave…" autocomplete="off">
+        </div>
+        <button type="button" class="btn" id="btnClearFilters">✕ Limpiar filtros</button>
+      </div>
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="fBloque">Bloque / Capacidad</label>
+          <select id="fBloque">
+            <option value="">Todos los bloques</option>
+            <option value="Fuerza">Fuerza</option>
+            <option value="Resistencia">Resistencia</option>
+            <option value="Velocidad">Velocidad</option>
+            <option value="ADM">ADM (Amplitud de Movimiento)</option>
+            <option value="Equilibrio">Equilibrio</option>
+            <option value="Coordinación">Coordinación</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fDisc">Discapacidad / necesidad</label>
+          <select id="fDisc">
+            <option value="">Todas</option>
+            <option value="Visual">Visual</option>
+            <option value="Motora">Motora</option>
+            <option value="Auditiva">Auditiva</option>
+            <option value="Intelectual">Intelectual</option>
+            <option value="TEA">TEA</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fCurso">Curso de Primaria</label>
+          <select id="fCurso">
+            <option value="">Todos los cursos</option>
+            <option value="3.º">3.º de Primaria</option>
+            <option value="4.º">4.º de Primaria</option>
+            <option value="5.º">5.º de Primaria</option>
+            <option value="6.º">6.º de Primaria</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fDua">Principio DUA</label>
+          <select id="fDua">
+            <option value="">Todos los principios</option>
+            <option value="Representación">Representación</option>
+            <option value="Acción y expresión">Acción y expresión</option>
+            <option value="Implicación">Implicación</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fAcs">Tipo de adaptación</label>
+          <select id="fAcs">
+            <option value="">Todas</option>
+            <option value="acceso">Solo acceso / enseñanza (sin ACS)</option>
+            <option value="acs">Con ACS</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTADOR DE RESULTADOS -->
+    <div class="results-bar" id="grid-anchor">
+      <div class="results-count" id="resultsCount" aria-live="polite"></div>
+      <div style="font-size:.8rem;color:var(--text-muted);">Pulsa cualquier tarjeta para ver la ficha completa y ampliar la ilustración.</div>
+    </div>
+
+    <!-- TARJETA DESTACADA ACT. 30 (SI COINCIDE CON FILTROS) -->
+    <div id="storyListCardSlot"></div>
+
+    <!-- CUADRÍCULA UNIFORME ACT. 1–29 -->
+    <div class="section-heading" id="gridHeading">
+      <h2>Actividades 1 a 29 por bloques</h2>
+      <small>Estructura, tipografía y ficha normalizada idéntica en todas las tarjetas</small>
+    </div>
+    <section class="grid" id="activitiesGrid" aria-label="Listado uniforme de actividades 1 a 29"></section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>Dossier de Educación Física Inclusiva · 30 actividades (Bloques 1–6 + Cuento motor)</span>
+    <span>Atajos de teclado: <kbd>Esc</kbd> cerrar ventana · <kbd>←</kbd> / <kbd>→</kbd> cambiar de actividad o escena</span>
+  </div>
+</footer>
+
+<!-- MODAL FICHA COMPLETA (ACT. 1–29) -->
+<div class="modal-backdrop" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="actModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header" id="actModalHeader">
+      <div>
+        <div id="actModalBadges" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.25rem;"></div>
+        <h2 id="actModalTitle"></h2>
+      </div>
+      <button type="button" class="modal-close" id="actModalClose" aria-label="Cerrar ficha">×</button>
+    </div>
+    <div class="modal-body" id="actModalBody"></div>
+    <div class="modal-footer">
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn" id="actPrevBtn">← Anterior</button>
+        <button type="button" class="btn" id="actNextBtn">Siguiente →</button>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="actPrintBtn">🖨️ Imprimir ficha</button>
+        <button type="button" class="btn" id="actCloseFootBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CUENTO MOTOR INTERACTIVO (ACT. 30) -->
+<div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header story-hdr">
+      <div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.25rem;">
+          <span class="pill-gold">⭐ Actividad 30 · Cuento motor</span>
+          <span class="pill-glass">Sesión completa · 45-50 min aprox.</span>
+        </div>
+        <h2 id="storyModalTitle">Caperucita Roja y el bosque mágico (Cuento motor)</h2>
+      </div>
+      <button type="button" class="modal-close" id="storyModalClose" aria-label="Cerrar cuento motor">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="stepper" role="tablist" aria-label="Pasos del cuento motor" id="storyTabs"></div>
+      <div class="story-progress" aria-hidden="true"><div class="story-progress-bar" id="storyProgressBar"></div></div>
+      <div id="storyPanel" role="tabpanel"></div>
+    </div>
+    <div class="modal-footer">
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn" id="storyPrevBtn">← Paso anterior</button>
+        <button type="button" class="btn btn-story" id="storyNextBtn">Siguiente paso →</button>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="storyPrintBtn">🖨️ Imprimir vista</button>
+        <button type="button" class="btn" id="storyCloseFootBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen ampliada">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     CONFIGURACIÓN DE IMÁGENES
+     MODO LIGERO CON URLs EDITABLES: Si subes la carpeta img/ a un servidor (GitHub Pages, Netlify, etc.), deja BASE_IMG_URL = 'img/' o cambia por 'https://TU-SERVIDOR.com/img/'.
+     ===================================================================== */
+  var BASE_IMG_URL = "img/";
+  var IMAGES = {"act01":"act01.webp","act02":"act02.webp","act03":"act03.webp","act04":"act04.webp","act05":"act05.webp","act06":"act06.webp","act07":"act07.webp","act08":"act08.webp","act09":"act09.webp","act10":"act10.webp","act11":"act11.webp","act12":"act12.webp","act13":"act13.webp","act14":"act14.webp","act15":"act15.webp","act16":"act16.webp","act17":"act17.webp","act18":"act18.webp","act19":"act19.webp","act20":"act20.webp","act21":"act21.webp","act22":"act22.webp","act23":"act23.webp","act24":"act24.webp","act25":"act25.webp","act26":"act26.webp","act27":"act27.webp","act28":"act28.webp","act29":"act29.webp","act30_agenda":"act30_agenda.webp","act30_cierre":"act30_cierre.webp","act30_escena1":"act30_escena1.webp","act30_escena2":"act30_escena2.webp","act30_escena3":"act30_escena3.webp"};
+
+  var ACTIVITIES = [{"id":1,"bloqueId":"fuerza","bloque":"Fuerza","capacidad":"Fuerza (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 1","titulo":"La cadena de transporte pesado","objetivos":"Desarrollar la fuerza resistencia de miembros inferiores y core mediante el transporte cooperativo de cargas ligeras, fomentando la orientación espacial y el trabajo en equipo.","contenidos":"Capacidad condicional: Fuerza resistencia. Desplazamientos con cargas ligeras; cooperación y orientación auditiva/táctil.","espacio":"Gimnasio o pista polideportiva lisa y libre de obstáculos.","materiales":"Balones medicinales ligeros (1-2 kg), aros, conos con cascabeles o balizas sonoras, colchonetas delimitadoras.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"24 (1 con disc. visual)","duracion":"12-15 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Percepción del entorno mediante canales táctiles, auditivos y propioceptivos.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: exploración táctil previa del material y guía sonora en la meta.","tieneACS":false,"acs":"Adaptación de acceso (balizas sonoras y pasillo delimitado táctilmente). Sin adaptación curricular significativa (mismos objetivos).","desarrollo":"La clase se divide en 4 equipos de 6 alumnos formando una fila sentada desde una línea de salida hasta un aro-meta situado a 8 metros. Deben pasarse un balón medicinal de mano en mano hasta el último compañero, quien se levanta, camina hasta la meta guiado por el sonido de un cascabel/palmas de un compañero en el aro, deposita el balón y vuelve al inicio de la fila.","variantes":"1) Desplazamiento en pareja con cuerda guía corta llevando el balón entre ambos. 2) Aumentar la distancia o pasar el balón por encima de la cabeza y entre las piernas alternativamente.","consideraciones":"Mantener el pasillo de desplazamiento completamente despejado; ofrecer información verbal anticipada de la distancia y posición del aro; exploración táctil previa del material; acompañamiento con guía vidente o referencia acústica constante en la meta.","detalleAci":"Adaptación de acceso mediante señales acústicas en destino y colchonetas planas laterales como referencia táctil. Se mantienen los mismos criterios de evaluación que el grupo.","imgKey":"act01","imgFile":"act01.webp","imgAlt":"Ilustración de la Actividad 1: La cadena de transporte pesado — Fuerza, adaptación para Visual."},{"id":2,"bloqueId":"fuerza","bloque":"Fuerza","capacidad":"Fuerza (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 2","titulo":"Tira y afloja en cuadrilátero","objetivos":"Mejorar la fuerza máxima isométrica y de tracción del tren superior y tronco en situación de oposición controlada y segura.","contenidos":"Capacidad condicional: Fuerza de tracción e isométrica. Estabilidad postural; juego de oposición cooperativa.","espacio":"Gimnasio (suelo liso y antideslizante).","materiales":"Cuerda gruesa cerrada en círculo (o 4 cuerdas unidas a un aro central resistente), 4 conos situados a 1,5 m de cada vértice.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"10-12 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (espina bífida / lesión medular baja), usuario de silla de ruedas manual con movilidad funcional en tren superior.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: todo el grupo ejecuta sentado equiparando el plano de tracción y permitiendo distintos agarres.","tieneACS":false,"acs":"Adaptación de acceso (nivelación de altura ejecutando todo el grupo sentado y bloqueo de frenos de silla). Sin ACS.","desarrollo":"Se forman 4 equipos de 6 alumnos situados en los cuatro lados de una cuerda circular. Todos se colocan sentados en el suelo (o en su silla de ruedas frenada) agarrando la cuerda con ambas manos. A la señal, cada equipo tracciona hacia atrás intentando acercar su lado de la cuerda hasta tocar su cono situado a 1,5 m detrás de ellos, manteniendo la tensión 10-15 segundos.","variantes":"1) Tracción a una sola mano (alternando derecha e izquierda). 2) Tracción por parejas frente a frente con una pica o banda elástica gruesa.","consideraciones":"Bloquear los frenos de la silla de ruedas antes de iniciar cada tracción y asegurar supervisión trasera para evitar vuelcos; usar cintas de sujeción en manos si existe menor fuerza de prensión; permitir distintos tipos de agarre.","detalleAci":"Adaptación de acceso al nivelar la altura de trabajo (todos sentados) y garantizar superficie firme sin obstáculos detrás de la silla. Mismos objetivos de fuerza de tren superior.","imgKey":"act02","imgFile":"act02.webp","imgAlt":"Ilustración de la Actividad 2: Tira y afloja en cuadrilátero — Fuerza, adaptación para Motora."},{"id":3,"bloqueId":"fuerza","bloque":"Fuerza","capacidad":"Fuerza (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 3","titulo":"El museo de las estatuas de fuerza","objetivos":"Desarrollar la fuerza isométrica global (tren superior, core y tren inferior) manteniendo posturas corporales con control tónico-postural.","contenidos":"Capacidad condicional: Fuerza isométrica. Control postural, tensión muscular mantenida y atención visual.","espacio":"Gimnasio o sala polivalente.","materiales":"Tarjetas ilustradas con posturas de fuerza (plancha, sentadilla isométrica, puente de glúteo, superhéroe), pañuelos verde/rojo y colchonetas.","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"22 (1 con disc. auditiva)","duracion":"12 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia bilateral severa / sordera). Percepción mediante lectura labial, lengua de signos y claves visuales.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: demostración física del docente, pictogramas posturales y código visual de color (verde/rojo).","tieneACS":false,"acs":"Adaptación de acceso (sustitución de señales sonoras por pañuelos de colores y tarjetas visuales). Sin ACS.","desarrollo":"Los alumnos se desplazan libremente por el gimnasio mientras el docente muestra un pañuelo verde. Cuando levanta el pañuelo rojo junto con una tarjeta ilustrada (ej. postura de 'oso' sin apoyar rodillas o 'silla' contra la pared), todos adoptan esa estatua de fuerza y la mantienen inmóvil durante 12-15 segundos hasta volver al pañuelo verde.","variantes":"1) Por parejas, uno hace de escultor y muestra la tarjeta al compañero para que mantenga la postura. 2) Encadenar dos posturas isométricas seguidas de 10 segundos cada una.","consideraciones":"Ubicarse siempre de frente al alumno y en zona bien iluminada al explicar o mostrar tarjetas; no dar instrucciones de espaldas ni en movimiento; sustituir silbatos por señales visuales amplias.","detalleAci":"Adaptación de acceso mediante código visual de colores (pañuelos verde/rojo) y tarjetas gráficas con las posturas. Se mantienen los objetivos y criterios de evaluación del grupo.","imgKey":"act03","imgFile":"act03.webp","imgAlt":"Ilustración de la Actividad 3: El museo de las estatuas de fuerza — Fuerza, adaptación para Auditiva."},{"id":4,"bloqueId":"fuerza","bloque":"Fuerza","capacidad":"Fuerza (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 4","titulo":"Constructores de la muralla","objetivos":"Trabajar la fuerza explosiva y de empuje/transporte de tren superior e inferior mediante tareas motrices sencillas y secuenciadas.","contenidos":"Capacidad condicional: Fuerza de transporte y empuje. Coordinación dinámica general y seguimiento de secuencias.","espacio":"Gimnasio o pista exterior delimitada.","materiales":"Bloques de espuma grandes, ladrillos de psicomotricidad, balones medicinales blandos (1 kg), aros de colores y pictogramas (1. Coger – 2. Llevar – 3. Colocar).","etapa":"Educación Primaria – 3º curso","curso":"3.º","participantes":"20 (1 con disc. intelectual)","duracion":"15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Requiere consignas concretas, secuenciadas por pasos y apoyos visuales claros.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: secuencia dividida en 3 pasos cortos acompañados de pictogramas y modelado práctico.","tieneACS":true,"acs":"Adaptación de enseñanza (secuenciación con pictogramas) y ACS (priorizar ejecución segura frente a velocidad del relevo).","desarrollo":"En grupos de 4, los alumnos tienen en un extremo una 'cantera' con bloques de espuma y balones blandos de tres colores. Cada equipo tiene un aro de su color a 6 metros. Por relevos, cada jugador coge un objeto de su color, lo transporta sujetándolo contra el pecho (o empujándolo sobre el suelo) hasta su zona y lo apila para construir una 'muralla' antes de dar el relevo.","variantes":"1) Transportar el bloque por parejas sujetándolo espalda con espalda o hombro con hombro. 2) Colocar una colchoneta o banco sueco bajo en el recorrido para superarlo llevando la carga.","consideraciones":"Dar una sola consigna por vez con lenguaje directo y concreto; verificar la comprensión mediante modelado práctico; ofrecer tiempo suficiente sin presión competitiva excesiva.","detalleAci":"Adaptación de enseñanza mediante pictogramas numerados (1-2-3) y compañero tutor. ACS en criterios de evaluación: se evalúa la correcta ejecución del transporte y la secuencia, no la rapidez.","imgKey":"act04","imgFile":"act04.webp","imgAlt":"Ilustración de la Actividad 4: Constructores de la muralla — Fuerza, adaptación para Intelectual."},{"id":5,"bloqueId":"fuerza","bloque":"Fuerza","capacidad":"Fuerza (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 5","titulo":"El circuito de los animales fuertes","objetivos":"Desarrollar la fuerza general del propio cuerpo mediante desplazamientos cuadrúpedos y tracciones en un circuito estructurado y predecible.","contenidos":"Capacidad condicional: Fuerza global con autocargas. Esquema corporal, autorregulación y anticipación espacial.","espacio":"Gimnasio tranquilo (evitando ecos o ruidos estridentes).","materiales":"4 estaciones delimitadas con aros y colchonetas, panel de agenda visual (Inicio – Estaciones 1 a 4 – Fin), pictogramas de animales y reloj visual (Time Timer).","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"20 (1 con TEA grado 1-2)","duracion":"15 min","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Necesidad de entornos estructurados, anticipación de cambios y control de estímulos sensoriales.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: rutina predecible con control visual del tiempo (Time Timer) y espacio de autorregulación.","tieneACS":false,"acs":"Adaptación de acceso/enseñanza (carriles delimitados, agenda visual con pictogramas y Time Timer). Sin ACS.","desarrollo":"Circuito cerrado de 4 estaciones bien delimitadas: 1) Paso del oso: avanzar en cuadrupedia alta sobre colchonetas (4 m). 2) Salto de rana: 4 saltos desde sentadilla dentro de 4 aros consecutivos. 3) Arrastre de foca: deslizarse boca abajo traccionando solo con brazos sobre colchoneta lisa (3 m). 4) Paso del cangrejo: cuadrupedia invertida hasta el cono (3 m). Descanso de 30 s mirando el reloj visual entre vueltas.","variantes":"1) Realizar el circuito por parejas en carriles paralelos sin contacto físico forzado. 2) Elegir al final del circuito el animal favorito para una última repetición.","consideraciones":"Anticipar previamente toda la estructura enseñando el panel visual antes de empezar; respetar su espacio personal evitando contactos inesperados; mantener ambiente acústico controlado (sin silbatos ni música alta).","detalleAci":"Adaptación de acceso mediante delimitación visual de cada estación y Time Timer para gestionar tiempos de trabajo y descanso. Mismos objetivos de fuerza que el grupo.","imgKey":"act05","imgFile":"act05.webp","imgAlt":"Ilustración de la Actividad 5: El circuito de los animales fuertes — Fuerza, adaptación para TEA."},{"id":6,"bloqueId":"resistencia","bloque":"Resistencia","capacidad":"Resistencia (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 6","titulo":"El tren sonoro de resistencia","objetivos":"Mejorar la resistencia aeróbica de forma progresiva y continua mediante desplazamientos en grupo regulados por señales sonoras y guía táctil.","contenidos":"Capacidad condicional: Resistencia aeróbica. Carrera continua o marcha activa regulada; orientación auditiva y cooperación en grupo.","espacio":"Pista polideportiva o gimnasio amplio y libre de obstáculos.","materiales":"Cuerdas o aros de enlace para parejas/grupos, conos con cascabel o altavoz portátil con ritmo constante, colchonetas de referencia.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. visual)","duracion":"12-15 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Requiere referencias auditivas estables, guía táctil o acompañamiento y entorno seguro.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: ritmo musical o señal sonora continua en la zona central y recorrido previo explorado.","tieneACS":false,"acs":"Adaptación de acceso (desplazamiento en pareja con cuerda guía o referencia sonora fija y pasillo despejado). Sin adaptación curricular significativa.","desarrollo":"Se forman grupos de 4-6 alumnos en fila, enlazados mediante una cuerda corta o aros de sujeción (o trotando/caminando a ritmo cómodo alrededor de un circuito rectangular de 40 metros). Durante 10 minutos mantienen un desplazamiento continuo a ritmo moderado siguiendo el pulso sonoro marcado por el docente o una baliza acústica situada en una esquina.","variantes":"1) Alternar 2 minutos de trote suave con 1 minuto de marcha rápida. 2) Cambiar de guía o de posición dentro del tren cada 2 minutos.","consideraciones":"Revisar el circuito antes de empezar para retirar cualquier obstáculo; mantener la señal sonora de referencia activa; evitar cambios bruscos de dirección sin aviso verbal previo.","detalleAci":"Adaptación de acceso mediante cuerda guía/pareja de apoyo y baliza sonora en el recorrido. Se mantienen los objetivos de resistencia aeróbica del grupo.","imgKey":"act06","imgFile":"act06.webp","imgAlt":"Ilustración de la Actividad 6: El tren sonoro de resistencia — Resistencia, adaptación para Visual."},{"id":7,"bloqueId":"resistencia","bloque":"Resistencia","capacidad":"Resistencia (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 7","titulo":"Relevos de resistencia en circuito","objetivos":"Desarrollar la resistencia aeróbica mediante desplazamientos continuos adaptados al medio y al ritmo individual de cada participante.","contenidos":"Capacidad condicional: Resistencia aeróbica. Dosificación del esfuerzo y ritmo continuo; participación inclusiva en equipo.","espacio":"Pista polideportiva plana y con superficie uniforme.","materiales":"Conos delimitadores, pañuelos o testigos de relevo, cronómetro o reloj visible.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"15 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (usuario de silla de ruedas manual), con buena movilidad y resistencia en miembros superiores.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: cada alumno regula su ritmo y modo de desplazamiento continuo (propulsión en silla, trote o marcha activa).","tieneACS":false,"acs":"Adaptación de acceso (circuito ancho y liso adaptado a silla de ruedas y distancia/ritmo ajustado a la propulsión). Sin ACS.","desarrollo":"Se organizan 4 equipos de 6 alumnos en un recorrido circular señalizado con conos. Cada equipo realiza un esfuerzo continuo por relevos o tramos durante 12 minutos: cada participante completa vueltas o tramos a un ritmo constante que le permita mantener la actividad sin agotarse, pasando el testigo en la zona de relevo.","variantes":"1) Trabajo por parejas donde ambos completan el mismo tramo juntos a ritmo conversacional. 2) Modificar el tiempo de cada tramo (por ejemplo, 1 minuto por relevo).","consideraciones":"Garantizar un circuito amplio, sin desniveles peligrosos ni grava; permitir pausas breves si aparece fatiga en tren superior; fomentar el ritmo constante frente al esprint.","detalleAci":"Adaptación de acceso mediante pista lisa y amplia apta para silla de ruedas y zona de relevo señalizada. Mismos objetivos de resistencia aeróbica.","imgKey":"act07","imgFile":"act07.webp","imgAlt":"Ilustración de la Actividad 7: Relevos de resistencia en circuito — Resistencia, adaptación para Motora."},{"id":8,"bloqueId":"resistencia","bloque":"Resistencia","capacidad":"Resistencia (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 8","titulo":"El semáforo de la marcha continua","objetivos":"Trabajar la resistencia aeróbica de baja-media intensidad regulando el ritmo de desplazamiento según señales visuales claras.","contenidos":"Capacidad condicional: Resistencia aeróbica. Regulación del esfuerzo y del ritmo; atención visual y control respiratorio.","espacio":"Gimnasio o patio cubierto.","materiales":"Picas o discos con colores de semáforo (verde: trote suave, amarillo: marcha rápida, rojo: caminar lento / respiración), tarjetas con iconos de ritmo.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"22 (1 con disc. auditiva)","duracion":"12-15 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia severa o sordera). Requiere comunicación visual directa y señales no sonoras para regular la tarea.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: código de colores de semáforo e iconos visuales visibles desde cualquier punto del espacio.","tieneACS":false,"acs":"Adaptación de acceso (sustitución de consignas verbales a distancia o silbato por señales visuales de color e iconos). Sin ACS.","desarrollo":"Todo el grupo se desplaza en el mismo sentido alrededor de un espacio delimitado durante 12 minutos sin detenerse por completo. El docente muestra en alto señales visuales de color: verde para trote suave continuo, amarillo para marcha activa y rojo para caminar despacio recuperando el aliento, cambiando cada 1-2 minutos.","variantes":"1) Incluir cambios de sentido al mostrar un gesto de mano con flecha. 2) Realizar el recorrido en grupos de 3 manteniendo la misma intensidad.","consideraciones":"Colocarse en un punto visible y con buena iluminación al cambiar las señales; evitar explicar normas mientras el alumno está de espaldas; comprobar que se entiende cada color antes de empezar.","detalleAci":"Adaptación de acceso mediante señales visuales de color (semáforo) y tarjetas de ritmo. Mismos objetivos y criterios de evaluación.","imgKey":"act08","imgFile":"act08.webp","imgAlt":"Ilustración de la Actividad 8: El semáforo de la marcha continua — Resistencia, adaptación para Auditiva."},{"id":9,"bloqueId":"resistencia","bloque":"Resistencia","capacidad":"Resistencia (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 9","titulo":"El mapa de las postas de resistencia","objetivos":"Desarrollar la resistencia aeróbica mediante desplazamientos continuos encadenados entre estaciones sencillas y fáciles de recordar.","contenidos":"Capacidad condicional: Resistencia aeróbica. Desplazamientos continuos; orientación sencilla y seguimiento de apoyos visuales.","espacio":"Pista polideportiva o patio escolar.","materiales":"4 estaciones señalizadas con aros grandes, tarjetas/pictogramas en cada estación (caminar rápido, trotar suave, pasos laterales, talones/rodillas suaves), recorrido marcado con conos.","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"20 (1 con disc. intelectual)","duracion":"12-15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Se beneficia de consignas claras, recorridos simples y apoyos visuales en cada punto.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: pictogramas en cada estación y demostración previa del circuito completo paso a paso.","tieneACS":true,"acs":"Adaptación de enseñanza (apoyos visuales en cada posta y recorrido simple) y ACS (valorar la continuidad del esfuerzo a su ritmo frente a completar un número fijo de vueltas).","desarrollo":"Se disponen 4 estaciones conectadas por un sendero continuo de conos. Los alumnos avanzan de una estación a otra durante 10-12 minutos realizando el desplazamiento indicado en el pictograma de cada posta (trote suave, marcha rápida, desplazamiento lateral o paso largo) sin pausas largas entre postas.","variantes":"1) Recorrer el circuito en pareja con un compañero que ayude a recordar la siguiente posta. 2) Reducir o ampliar la distancia entre estaciones según el grupo.","consideraciones":"Explicar el recorrido de forma breve y clara, haciendo una vuelta de prueba previa; mantener un ritmo accesible para evitar fatiga brusca; reforzar el esfuerzo continuado con ánimo positivo.","detalleAci":"Adaptación de enseñanza con pictogramas de acción en cada posta. ACS en evaluación: se valora mantener la actividad de forma continuada a un ritmo adecuado para el alumno.","imgKey":"act09","imgFile":"act09.webp","imgAlt":"Ilustración de la Actividad 9: El mapa de las postas de resistencia — Resistencia, adaptación para Intelectual."},{"id":10,"bloqueId":"resistencia","bloque":"Resistencia","capacidad":"Resistencia (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 10","titulo":"La ruta tranquila de las huellas","objetivos":"Mejorar la resistencia aeróbica mediante un recorrido continuo, predecible y de baja sobrecarga sensorial con control visual del tiempo.","contenidos":"Capacidad condicional: Resistencia aeróbica. Ritmo sostenido y respiración; autorregulación y previsibilidad del entorno.","espacio":"Gimnasio o zona exterior tranquila, sin ruidos fuertes ni aglomeraciones.","materiales":"Huellas adhesivas o conos en el suelo marcando un circuito cerrado, reloj visual (Time Timer), tarjeta de inicio/fin.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"20 (1 con TEA grado 1-2)","duracion":"12-15 min","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Requiere estructura clara, anticipación de la duración y control de estímulos sensoriales.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: control visual del tiempo restante con reloj visual y estructura de circuito predecible.","tieneACS":false,"acs":"Adaptación de acceso/enseñanza (circuito marcado en el suelo, reloj visual y aviso previo antes de cambiar de ritmo o finalizar). Sin ACS.","desarrollo":"Se marca en el suelo un circuito cerrado con huellas o conos. Durante 12 minutos, el alumnado realiza un desplazamiento continuo a ritmo suave y constante (trote ligero o marcha activa), mirando el reloj visual colocado en un lateral para ver cuánto tiempo queda y autorregular su esfuerzo.","variantes":"1) Dividir el tiempo en dos bloques iguales con una pausa breve de hidratación de 1 minuto en medio. 2) Realizar el recorrido en un carril propio sin adelantamientos bruscos.","consideraciones":"Mostrar el reloj visual y explicar cuánto durará la actividad antes de comenzar; evitar silbatos estridentes o cambios imprevistos; respetar su espacio personal y ofrecer un punto de descanso tranquilo si lo necesita.","detalleAci":"Adaptación de acceso mediante circuito visual continuo y reloj visual para anticipar el tiempo. Mismos objetivos de resistencia aeróbica que el grupo.","imgKey":"act10","imgFile":"act10.webp","imgAlt":"Ilustración de la Actividad 10: La ruta tranquila de las huellas — Resistencia, adaptación para TEA."},{"id":11,"bloqueId":"velocidad","bloque":"Velocidad","capacidad":"Velocidad (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 11","titulo":"El esprint de la baliza sonora","objetivos":"Desarrollar la velocidad de reacción y de desplazamiento en distancias cortas mediante estímulos acústicos claros y carriles seguros.","contenidos":"Capacidad condicional: Velocidad de reacción y desplazamiento. Salidas rápidas ante señal sonora y orientación lineal.","espacio":"Gimnasio o pista lisa con pasillos rectos amplios y libres de obstáculos.","materiales":"Conos con cascabel o altavoz/baliza acústica en la meta, colchonetas de frenado blandas en la zona de llegada, cuerdas guía cortas para parejas si se requiere.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"24 (1 con disc. visual)","duracion":"12 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Requiere señales auditivas precisas, pasillos despejados y zonas de frenado seguras.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: señal sonora direccional en la meta y colchonetas táctiles de frenado al final del carril.","tieneACS":false,"acs":"Adaptación de acceso (baliza sonora en meta, carril recto despejado y colchoneta de frenado). Sin adaptación curricular significativa.","desarrollo":"Por parejas o tríos en carriles paralelos de 20 metros, los alumnos salen desde la línea de partida al escuchar una señal acústica clara (palmada o sonido corto) y corren en línea recta hacia la meta donde suena un cascabel o habla el compañero de apoyo, frenando sobre una colchoneta situada tras la línea.","variantes":"1) Salir desde distintas posiciones iniciales (sentado, de rodillas o de pie). 2) Correr en pareja enlazados por una cuerda guía corta a ritmo vivo.","consideraciones":"Garantizar que el carril esté completamente libre de conos o balones; colocar una colchoneta blanda más allá de la meta para amortiguar la deceleración; avisar verbalmente antes de cada salida.","detalleAci":"Adaptación de acceso mediante referencia sonora en llegada y zona acolchada de frenado. Mismos objetivos de velocidad.","imgKey":"act11","imgFile":"act11.webp","imgAlt":"Ilustración de la Actividad 11: El esprint de la baliza sonora — Velocidad, adaptación para Visual."},{"id":12,"bloqueId":"velocidad","bloque":"Velocidad","capacidad":"Velocidad (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 12","titulo":"Relevos relámpago en pista abierta","objetivos":"Mejorar la velocidad de desplazamiento en tramos cortos adaptando los medios y espacios para garantizar una participación rápida y segura.","contenidos":"Capacidad condicional: Velocidad de desplazamiento. Aceleración en distancias cortas y relevos coordinados.","espacio":"Pista polideportiva plana, ancha y con suelo liso.","materiales":"Conos delimitadores, testigos ligeros de espuma, cronómetro o señal de inicio/fin.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"15 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (usuario de silla de ruedas manual), con buena propulsión en miembros superiores.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: cada participante realiza el tramo corto a máxima velocidad según su medio de desplazamiento (propulsión en silla o carrera).","tieneACS":false,"acs":"Adaptación de acceso (carril ancho y liso sin obstáculos y zona de frenado amplia tras la meta). Sin ACS.","desarrollo":"Se organizan 4 equipos de 6 alumnos en carriles rectos de 12 metros con una zona amplia de deceleración al final. Cada participante realiza un desplazamiento rápido en ida (o relevo corto de 10-12 metros) entregando el testigo al siguiente compañero en la zona de relevo.","variantes":"1) Salidas lanzadas con 3 metros de impulso previo. 2) Carreras cortas por parejas en paralelo.","consideraciones":"Asegurar espacio suficiente para frenar con seguridad tras la línea de meta; evitar giros cerrados a alta velocidad; comprobar que el suelo no tenga arena, agua o desniveles.","detalleAci":"Adaptación de acceso mediante carril amplio y liso apto para silla de ruedas y espacio de frenado suficiente. Mismos objetivos de velocidad.","imgKey":"act12","imgFile":"act12.webp","imgAlt":"Ilustración de la Actividad 12: Relevos relámpago en pista abierta — Velocidad, adaptación para Motora."},{"id":13,"bloqueId":"velocidad","bloque":"Velocidad","capacidad":"Velocidad (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 13","titulo":"Carreras de reacción visual","objetivos":"Desarrollar la velocidad de reacción y de aceleración inicial respondiendo de forma inmediata a estímulos visuales.","contenidos":"Capacidad condicional: Velocidad de reacción y aceleración. Respuesta rápida ante estímulo visual y salida dinámica.","espacio":"Gimnasio o pista cubierta con buena visibilidad.","materiales":"Tarjetas o paletas de colores visibles, aros o líneas en el suelo, conos de salida y meta.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"22 (1 con disc. auditiva)","duracion":"12 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia severa o sordera). Requiere señales visuales directas y claras para reaccionar sin desventaja.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: señal visual directa (levantar tarjeta/pañuelo o luz visible) en lugar de señal acústica para la salida.","tieneACS":false,"acs":"Adaptación de acceso (sustitución de silbato o voz de salida por señal visual clara en el campo visual del alumnado). Sin ACS.","desarrollo":"Los alumnos se colocan en la línea de salida mirando hacia la zona donde el docente muestra una tarjeta o pañuelo de color. Cuando el docente levanta el pañuelo verde (o muestra la tarjeta de acción), todos salen rápidamente hasta la línea situada a 10 metros.","variantes":"1) Asociar distintos colores a diferentes posturas de salida (de pie, sentado o tumbado boca abajo). 2) Reaccionar al giro de un compañero situado frente a la fila.","consideraciones":"Situarse en un punto visible para todos antes de mostrar la señal; comprobar que nadie quede de espaldas a la señal visual; evitar depender exclusivamente del silbato.","detalleAci":"Adaptación de acceso mediante señal visual de salida visible para todo el grupo. Mismos objetivos de velocidad de reacción.","imgKey":"act13","imgFile":"act13.webp","imgAlt":"Ilustración de la Actividad 13: Carreras de reacción visual — Velocidad, adaptación para Auditiva."},{"id":14,"bloqueId":"velocidad","bloque":"Velocidad","capacidad":"Velocidad (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 14","titulo":"El cartero veloz de los colores","objetivos":"Trabajar la velocidad de desplazamiento en distancias cortas mediante una consigna directa, visual y fácil de seguir.","contenidos":"Capacidad condicional: Velocidad de desplazamiento. Carrera corta rápida y asociación simple de color.","espacio":"Gimnasio o pista escolar delimitada.","materiales":"Aros o conos de colores (rojo, azul, amarillo), pelotas de espuma o pañuelos de los mismos colores, tarjeta visual de color.","etapa":"Educación Primaria – 3º curso","curso":"3.º","participantes":"20 (1 con disc. intelectual)","duracion":"12-15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Se beneficia de reglas simples, una sola acción por turno y referencias visuales inmediatas.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: asociación directa de color (mostrar el color de destino) y demostración previa del trayecto corto.","tieneACS":true,"acs":"Adaptación de enseñanza (regla simple de un solo paso y apoyo visual de color) y ACS (valorar la respuesta rápida a su nivel frente a la clasificación competitiva).","desarrollo":"Los alumnos se sitúan en una línea de salida a 8-10 metros de tres aros de colores (rojo, azul y amarillo). Cada alumno sujeta un pañuelo o pelota de espuma; cuando el docente muestra un color en alto, quienes tienen ese color corren rápido hasta el aro correspondiente y vuelven caminando.","variantes":"1) Salir por parejas del mismo color. 2) Realizar el trayecto de ida rápido y el de vuelta a paso ligero para recuperar.","consideraciones":"Mantener la distancia corta (8-10 m) para favorecer la velocidad sin fatiga; dar instrucciones breves y claras; evitar eliminaciones que resten participación.","detalleAci":"Adaptación de enseñanza mediante correspondencia visual de color y regla simple. ACS en evaluación: se valora la activación rápida ante la señal a su ritmo.","imgKey":"act14","imgFile":"act14.webp","imgAlt":"Ilustración de la Actividad 14: El cartero veloz de los colores — Velocidad, adaptación para Intelectual."},{"id":15,"bloqueId":"velocidad","bloque":"Velocidad","capacidad":"Velocidad (Capacidad Condicional)","fecha":"18/12/2026","sesion":"Act. 15","titulo":"La pista corta de salida y llegada","objetivos":"Practicar la velocidad de desplazamiento en tramos breves y predecibles con estructura clara, anticipación y control del entorno.","contenidos":"Capacidad condicional: Velocidad de desplazamiento. Carrera corta en carril definido y autorregulación entre repeticiones.","espacio":"Gimnasio o zona tranquila con carriles bien marcados.","materiales":"Cinta adhesiva o conos marcando carriles rectos de 10 metros, tarjeta de 'Salida' y 'Meta', reloj visual (Time Timer).","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"20 (1 con TEA grado 1-2)","duracion":"12-15 min","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Requiere estructura clara, previsibilidad de cada repetición y entorno sin sobrecarga sensorial.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: estructura predecible por turnos cortos con descanso visual marcado y posibilidad de elegir el carril.","tieneACS":false,"acs":"Adaptación de acceso/enseñanza (carriles rectos claramente delimitados, tarjetas de Salida/Meta y pauta clara de repetición y descanso). Sin ACS.","desarrollo":"Se marcan carriles rectos de 10 metros con un cartel de 'Salida' al inicio y 'Meta' al final. Por turnos ordenados, cada alumno recorre el tramo rápido hasta la meta, camina de regreso por el lateral y espera su turno en la zona marcada mientras observa el reloj visual.","variantes":"1) Realizar 4 repeticiones cortas seguidas de 1 minuto de pausa tranquila. 2) Cambiar la distancia a 8 metros según preferencia.","consideraciones":"Explicar el orden de turnos y la duración del bloque antes de empezar; evitar silbatos estridentes o gritos en las salidas; respetar su espacio personal y ofrecer pausa si hay saturación.","detalleAci":"Adaptación de acceso mediante carriles definidos y señalización visual de Salida y Meta. Mismos objetivos de velocidad.","imgKey":"act15","imgFile":"act15.webp","imgAlt":"Ilustración de la Actividad 15: La pista corta de salida y llegada — Velocidad, adaptación para TEA."},{"id":16,"bloqueId":"adm","bloque":"ADM","capacidad":"ADM (Amplitud de Movimiento)","fecha":"18/12/2026","sesion":"Act. 16","titulo":"El reloj de la movilidad guiada","objetivos":"Mejorar la movilidad articular de hombros, columna y cadera y la flexibilidad muscular mediante ejercicios de amplitud guiados por referencias verbales y táctiles.","contenidos":"Amplitud de movimiento (ADM): movilidad articular y estiramientos estáticos suaves; esquema corporal y orientación espacial con el sistema del reloj.","espacio":"Gimnasio tranquilo y amplio, con colchonetas individuales bien separadas.","materiales":"Colchonetas individuales, bandas elásticas o toallas ligeras y conos táctiles de referencia.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"24 (1 con disc. visual)","duracion":"12-15 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Percibe su cuerpo y el entorno principalmente a través de canales propioceptivos, auditivos y táctiles.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: descripciones verbales precisas con el sistema del reloj (12 delante, 3 derecha, 9 izquierda) y exploración táctil previa del material.","tieneACS":false,"acs":"Adaptación de acceso (referencias verbales espaciales tipo reloj, colchoneta individual como límite táctil y banda elástica). Sin adaptación curricular significativa.","desarrollo":"Distribuidos en círculo sobre colchonetas individuales, cada estudiante imagina que su cuerpo es el centro de un reloj dibujado en el suelo (12 al frente, 3 a la derecha, 6 atrás, 9 a la izquierda). Guiados por las indicaciones verbales del docente, realizan ejercicios de movilidad articular y estiramientos suaves: elevación de brazos hacia las 12, inclinación lateral hacia las 3 y las 9, torsión suave del tronco y alcance hacia los pies con ayuda de una banda elástica. Cada postura se mantiene 15-20 segundos respirando con calma.","variantes":"1) Por parejas, el compañero orienta verbalmente la dirección y ofrece apoyo en la mano o antebrazo si el estudiante lo solicita. 2) Ejecutar la secuencia sentado sobre colchoneta realizando círculos amplios de brazos y estiramiento de piernas con toalla.","consideraciones":"Emplear lenguaje espacial claro y concreto; pedir siempre permiso antes de realizar cualquier guía o corrección táctil; mantener espacio suficiente entre colchonetas para evitar choques; realizar estiramientos progresivos sin llegar al dolor.","detalleAci":"Adaptación de acceso mediante instrucciones verbales con el sistema del reloj, delimitación táctil por colchoneta individual y apoyo de banda elástica o toalla. Se mantienen los mismos objetivos de ADM que el grupo.","imgKey":"act16","imgFile":"act16.webp","imgAlt":"Ilustración de la Actividad 16: El reloj de la movilidad guiada — ADM, adaptación para Visual."},{"id":17,"bloqueId":"adm","bloque":"ADM","capacidad":"ADM (Amplitud de Movimiento)","fecha":"18/12/2026","sesion":"Act. 17","titulo":"Cintas al viento en círculo","objetivos":"Desarrollar la amplitud de movimiento y la movilidad articular del tren superior y tronco mediante trazados amplios y fluidos desde una posición estable y sentada.","contenidos":"Amplitud de movimiento (ADM): movilidad de hombros, codos, muñecas e inclinaciones del tronco; control postural y respiración.","espacio":"Gimnasio o sala polivalente con suelo liso, antideslizante y amplio.","materiales":"Cintas de gimnasia rítmica o pañuelos largos con varilla ligera, muñequeras de velcro para agarre adaptado, bancos y colchonetas.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"12-15 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (usuario de silla de ruedas manual), con movilidad funcional conservada en miembros superiores y tronco.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: todo el grupo ejecuta sentado (en banco, colchoneta o silla de ruedas) trazando figuras con su máxima amplitud posible y adaptando el agarre.","tieneACS":false,"acs":"Adaptación de acceso (nivelación postural sentada para todo el grupo, sujeción con muñequera si es necesario y espacio amplio alrededor de la silla). Sin ACS.","desarrollo":"Colocados en un círculo amplio y sentados (en bancos, colchonetas o silla de ruedas frenada), cada participante sujeta una cinta larga. Siguiendo un ritmo pausado, realizan trazados amplios en el aire que exigen movilidad articular completa de hombros, brazos y tronco: círculos gigantes frente al cuerpo, ochos horizontales, arcos altos hacia el techo e inclinaciones laterales controladas alternando ambos brazos durante 12 minutos.","variantes":"1) Trabajar por parejas en espejo imitando el recorrido amplio del compañero. 2) Sujetar un aro ligero o una banda elástica suave con ambas manos para abrir pecho y hombros.","consideraciones":"Bloquear los frenos de la silla de ruedas antes de iniciar giros o inclinaciones amplias del tronco; usar muñequera de velcro si existe menor fuerza de prensión; respetar siempre el rango articular libre de dolor y sin rebotes bruscos.","detalleAci":"Adaptación de acceso al nivelar la altura de trabajo (todo el grupo sentado), frenos bloqueados, separación amplia entre alumnos y opción de sujeción de la cinta en muñeca. Mismos objetivos de movilidad articular del tren superior y tronco.","imgKey":"act17","imgFile":"act17.webp","imgAlt":"Ilustración de la Actividad 17: Cintas al viento en círculo — ADM, adaptación para Motora."},{"id":18,"bloqueId":"adm","bloque":"ADM","capacidad":"ADM (Amplitud de Movimiento)","fecha":"18/12/2026","sesion":"Act. 18","titulo":"Las cartas del estiramiento en espejo","objetivos":"Favorecer la flexibilidad global y la movilidad articular manteniendo posturas de estiramiento controlado mediante imitación visual y modelado directo.","contenidos":"Amplitud de movimiento (ADM): estiramientos estáticos suaves de tren superior, tronco e inferior; imitación postural y respiración consciente.","espacio":"Gimnasio luminoso y despejado.","materiales":"Tarjetas grandes ilustradas con posturas de estiramiento (hombros, espalda, cuádriceps, isquiotibiales, abductores), colchonetas, reloj de arena grande (20 s) y pañuelos verde/rojo.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"22 (1 con disc. auditiva)","duracion":"12-15 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia bilateral severa / sordera). Se apoya en canales visuales, lectura labial, demostración física y pictogramas.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: tarjetas ilustradas de gran tamaño, demostración en espejo y señal visual de inicio y fin de cada postura (pañuelos verde/rojo y reloj de arena).","tieneACS":false,"acs":"Adaptación de acceso (sustitución de consignas orales y cuentas atrás habladas por tarjetas ilustradas, modelado visual y reloj de arena). Sin ACS.","desarrollo":"Dispuestos en semicírculo frente al docente sobre colchonetas individuales, se levanta una tarjeta ilustrada de gran tamaño con una postura de estiramiento o movilidad articular y el docente la ejecuta en espejo. Al mostrar el pañuelo verde y girar el reloj de arena de 20 segundos, todos mantienen la postura respirando de forma pausada y sin rebotes. Con el pañuelo rojo relajan y pasan a la siguiente tarjeta (6-8 posturas globales).","variantes":"1) Por parejas, colocarse frente a frente en espejo y turnarse para elegir la tarjeta. 2) Encadenar dos tarjetas seguidas de movilidad suave.","consideraciones":"Situarse en un punto bien iluminado y siempre de frente al grupo para garantizar contacto visual y lectura labial; no hablar ni cambiar de ejercicio de espaldas; mostrar visualmente el reloj de arena para marcar el tiempo de cada estiramiento.","detalleAci":"Adaptación de acceso mediante apoyo gráfico (tarjetas grandes), modelado en espejo, pañuelos verde/rojo y reloj visual. Mismos objetivos de ADM que el resto del grupo.","imgKey":"act18","imgFile":"act18.webp","imgAlt":"Ilustración de la Actividad 18: Las cartas del estiramiento en espejo — ADM, adaptación para Auditiva."},{"id":19,"bloqueId":"adm","bloque":"ADM","capacidad":"ADM (Amplitud de Movimiento)","fecha":"18/12/2026","sesion":"Act. 19","titulo":"El árbol que crece y se mece","objetivos":"Trabajar la amplitud de movimiento y la flexibilidad general de forma lúdica mediante metáforas sencillas, secuencias cortas e imitación guiada.","contenidos":"Amplitud de movimiento (ADM): estiramientos globales suaves y movilidad de columna, brazos y piernas; control respiratorio básico.","espacio":"Gimnasio o sala polivalente despejada.","materiales":"Colchonetas individuales o aros en el suelo y panel con 4 pictogramas sencillos (1. Semilla, 2. Tronco alto, 3. Ramas al viento, 4. Raíces).","etapa":"Educación Primaria – 3º curso","curso":"3.º","participantes":"20 (1 con disc. intelectual)","duracion":"12-15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Requiere consignas concretas, breves, secuenciadas e imágenes visuales fáciles de asociar.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: propuesta imaginativa y lúdica con metáforas de la naturaleza sin exigencia de perfección técnica y refuerzo positivo continuo.","tieneACS":true,"acs":"Adaptación de enseñanza (secuencia visual de 4 fases e imitación guiada) y ACS (valorar la participación y progresión individual en el estiramiento frente a alcanzar un ángulo exacto).","desarrollo":"Cada estudiante se coloca sobre su colchoneta o aro ('su jardín'). Siguiendo un panel visual de 4 pasos que el docente señala e imita, representan el crecimiento de un árbol con movimientos amplios y lentos: 1) Semilla: agachados hechos una bola para redondear la espalda. 2) Tronco alto: estirarse despacio hacia arriba elevando ambos brazos. 3) Ramas al viento: inclinaciones suaves a derecha e izquierda con brazos abiertos. 4) Raíces: sentados, abrir piernas con comodidad e inclinarse despacio hacia el centro o los pies. Se realizan 2-3 repeticiones tranquilas.","variantes":"1) Hacer el árbol por parejas uniendo las manos en alto para formar un bosque. 2) Elegir al final la fase favorita para repetirla respirando profundo.","consideraciones":"Usar consignas cortas y directas ('arriba', 'al lado', 'despacio'); demostrar siempre el movimiento antes de pedirlo; supervisar que no haya rebotes bruscos ni forzamiento articular; dar tiempo suficiente en cada transición.","detalleAci":"Adaptación de enseñanza con láminas de 4 fases e imitación paso a paso. ACS en criterios de evaluación: se valora la participación activa y el alcance cómodo propio de cada estudiante, sin comparar grados de flexibilidad.","imgKey":"act19","imgFile":"act19.webp","imgAlt":"Ilustración de la Actividad 19: El árbol que crece y se mece — ADM, adaptación para Intelectual."},{"id":20,"bloqueId":"adm","bloque":"ADM","capacidad":"ADM (Amplitud de Movimiento)","fecha":"18/12/2026","sesion":"Act. 20","titulo":"Estiramiento por estaciones con reloj","objetivos":"Desarrollar la amplitud de movimiento y la relajación muscular mediante un recorrido estructurado, predecible y tranquilo de estiramientos estáticos.","contenidos":"Amplitud de movimiento (ADM): estiramientos estáticos y movilidad suave de columna, hombros y cadera; autorregulación y calma corporal.","espacio":"Gimnasio o sala silenciosa, con iluminación suave y sin ruidos estridentes.","materiales":"4 colchonetas separadas, panel de agenda visual (1 → 2 → 3 → 4 → Fin), tarjetas de postura en cada estación, bandas elásticas suaves y reloj visual (Time Timer).","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"20 (1 con TEA grado 1-2)","duracion":"12-15 min","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Necesita anticipación clara, orden espacial delimitado, duración visible y baja carga sensorial.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: rutina estructurada y predecible con control visual del tiempo (Time Timer) en cada estación y espacio propio sin contacto forzado.","tieneACS":false,"acs":"Adaptación de acceso (estaciones individuales delimitadas, agenda visual secuenciada, Time Timer y ambiente acústico tranquilo). Sin ACS.","desarrollo":"Se organizan 4 estaciones individuales bien separadas con colchonetas y una tarjeta ilustrada en cada una: 1) Gato-vaca (movilidad suave de columna en cuadrupedia). 2) Apertura de hombros (sentado, manos atrás o con banda elástica suave). 3) Mariposa (sentado, plantas de los pies juntas). 4) Alcance al frente (sentado con piernas estiradas, inclinarse suavemente hacia los pies). Cada alumno mantiene la postura 20 segundos guiado por el reloj visual, respira 10 segundos y avanza por las flechas hasta completar dos vueltas.","variantes":"1) Realizar toda la secuencia en una sola colchoneta propia pasando las 4 tarjetas en orden sin rotar. 2) Elegir usar o no la banda elástica suave según comodidad táctil.","consideraciones":"Mostrar la agenda visual completa antes de empezar; respetar su espacio personal evitando correcciones táctiles inesperadas (demostrar visualmente al lado); mantener el espacio en silencio sin música alta ni silbatos; permitir auriculares antirruido si los usa.","detalleAci":"Adaptación de acceso mediante estaciones individuales delimitadas, agenda visual numerada (1-4 y Fin) y reloj visual para anticipar tiempos y transiciones. Mismos objetivos de ADM que el grupo.","imgKey":"act20","imgFile":"act20.webp","imgAlt":"Ilustración de la Actividad 20: Estiramiento por estaciones con reloj — ADM, adaptación para TEA."},{"id":21,"bloqueId":"equilibrio","bloque":"Equilibrio","capacidad":"Equilibrio (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 21","titulo":"El sendero táctil de equilibrio","objetivos":"Mejorar el equilibrio estático y dinámico sobre bases de apoyo variadas mediante referencias táctiles en el suelo, guía de apoyo y señales auditivas.","contenidos":"Capacidad perceptivo-motriz: Equilibrio estático y dinámico. Control postural sobre superficies de distinta textura y anchura; orientación táctil y auditiva.","espacio":"Gimnasio o sala cubierta amplia, lisa y libre de obstáculos laterales.","materiales":"Cinta rugosa o esterillas antideslizantes en línea, bancos suecos bajos o colchonetas firmes, cascabel o baliza sonora en el extremo, colchonetas de seguridad.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"24 (1 con disc. visual)","duracion":"12-15 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Requiere referencias táctiles claras bajo los pies o las manos, punto acústico de llegada y entorno seguro.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: sendero con textura táctil diferenciada en el suelo y señal sonora suave en el punto final.","tieneACS":false,"acs":"Adaptación de acceso (línea táctil continua en el suelo, pasamanos o cuerda lateral opcional o pareja de apoyo y baliza sonora en la meta). Sin adaptación curricular significativa.","desarrollo":"Se disponen varios recorridos paralelos con una tira táctil antideslizante o colchonetas firmes en el suelo. Los alumnos avanzan caminando con control postural, fijando la atención en mantener el centro de gravedad estable hasta llegar a la zona marcada donde suena una señal acústica suave.","variantes":"1) Avanzar en pareja tomando la mano o el antebrazo del compañero en los tramos de mayor estrechez. 2) Mantener el equilibrio sobre un pie durante 5 segundos al llegar a cada marca táctil.","consideraciones":"Realizar una exploración previa caminando despacio por el recorrido; colocar colchonetas blandas a los lados de superficies elevadas; pedir permiso antes de guiar físicamente y avisar si hay cambios de altura.","detalleAci":"Adaptación de acceso mediante sendero táctil continuo, apoyo opcional de compañero y señal sonora de llegada. Mismos objetivos de equilibrio que el grupo.","imgKey":"act21","imgFile":"act21.webp","imgAlt":"Ilustración de la Actividad 21: El sendero táctil de equilibrio — Equilibrio, adaptación para Visual."},{"id":22,"bloqueId":"equilibrio","bloque":"Equilibrio","capacidad":"Equilibrio (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 22","titulo":"Control del centro sobre ruedas y apoyos","objetivos":"Desarrollar el control postural y el equilibrio estático y dinámico adaptando los desplazamientos y apoyos a las posibilidades de cada participante.","contenidos":"Capacidad perceptivo-motriz: Equilibrio postural y dinámico. Alineación del tronco, control del centro de gravedad y frenadas o giros controlados.","espacio":"Pista polideportiva o gimnasio amplio con suelo liso y antideslizante.","materiales":"Conos o líneas marcadas en el suelo formando un circuito sinuoso ancho, aros planos, colchonetas y pelotas ligeras de espuma.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"12-15 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (usuario de silla de ruedas manual), con buen control de tronco y miembros superiores.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: cada estudiante regula su equilibrio mediante el modo de desplazamiento y apoyo más seguro (control de la silla en giros y frenadas o apoyos en el suelo).","tieneACS":false,"acs":"Adaptación de acceso (circuito ancho y sin desniveles para silla de ruedas, radio de giro amplio y zonas de parada estables). Sin ACS.","desarrollo":"En un circuito ancho delimitado por líneas y aros en el suelo, los participantes avanzan alternando tramos de desplazamiento controlado con paradas de equilibrio (mantenerse quieto 5 segundos dentro de un aro o detener la silla de forma suave y estable sobre una marca). El alumno en silla de ruedas realiza curvas amplias controlando la inercia y el equilibrio del tronco sin inclinarse en exceso.","variantes":"1) Transportar una pelota ligera sobre un plato o aro plano sin que caiga durante el trayecto. 2) Realizar giros suaves de 180° manteniendo la estabilidad.","consideraciones":"Asegurar que el ancho del circuito permita girar sin maniobras bruscas; evitar superficies resbaladizas o pendientes pronunciadas; reforzar el control postural suave al frenar.","detalleAci":"Adaptación de acceso mediante pista lisa, giros amplios adaptados a silla de ruedas y marcas de parada estables. Mismos objetivos de equilibrio.","imgKey":"act22","imgFile":"act22.webp","imgAlt":"Ilustración de la Actividad 22: Control del centro sobre ruedas y apoyos — Equilibrio, adaptación para Motora."},{"id":23,"bloqueId":"equilibrio","bloque":"Equilibrio","capacidad":"Equilibrio (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 23","titulo":"Las estatuas visuales de equilibrio","objetivos":"Trabajar el equilibrio estático y la estabilidad corporal respondiendo a señales visuales claras sin depender de estímulos auditivos.","contenidos":"Capacidad perceptivo-motriz: Equilibrio estático. Mantenimiento de posturas estables sobre distintos apoyos y reacción ante consignas visuales.","espacio":"Gimnasio o sala amplia con buena iluminación y espacio entre alumnos.","materiales":"Tarjetas visuales con iconos de posturas de equilibrio (un pie, puntillas, talones, un pie y un brazo elevado), colchonetas finas y pañuelos o señales de color.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"22 (1 con disc. auditiva)","duracion":"12-15 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia severa o sordera). Requiere consignas visuales visibles, demostración clara y señales no sonoras para cambiar de postura.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: tarjetas ilustradas de posturas de equilibrio y señales visuales de color (por ejemplo, tarjeta azul para mantener y tarjeta roja para relajar).","tieneACS":false,"acs":"Adaptación de acceso (sustitución de consignas verbales o silbato por tarjetas visuales de postura y señales de color visibles). Sin ACS.","desarrollo":"Los alumnos se distribuyen con separación suficiente. El docente muestra una tarjeta con el dibujo de una postura de equilibrio (por ejemplo, apoyar un solo pie, ponerse de puntillas o elevar un brazo a un lado). Al mostrar la señal visual de inicio, todos adoptan la postura y permanecen inmóviles manteniendo el equilibrio durante 10-15 segundos hasta ver la señal visual de descanso.","variantes":"1) Realizar la postura de equilibrio sobre una colchoneta fina. 2) Por parejas, un alumno enseña la tarjeta y el otro mantiene la postura.","consideraciones":"Colocarse siempre en un lugar visible y bien iluminado antes de mostrar tarjetas o señales; comprobar que el alumno con discapacidad auditiva tenga campo visual directo; evitar dar indicaciones de espaldas.","detalleAci":"Adaptación de acceso mediante tarjetas gráficas de postura y señales visuales de inicio y fin. Mismos objetivos y criterios de equilibrio.","imgKey":"act23","imgFile":"act23.webp","imgAlt":"Ilustración de la Actividad 23: Las estatuas visuales de equilibrio — Equilibrio, adaptación para Auditiva."},{"id":24,"bloqueId":"equilibrio","bloque":"Equilibrio","capacidad":"Equilibrio (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 24","titulo":"El río de las piedras de colores","objetivos":"Desarrollar el equilibrio dinámico y el control del cuerpo al pasar de un apoyo a otro siguiendo un recorrido visual sencillo y motivador.","contenidos":"Capacidad perceptivo-motriz: Equilibrio dinámico. Desplazamiento controlado entre apoyos separados y coordinación corporal básica.","espacio":"Gimnasio o patio cubierto con suelo plano.","materiales":"Aros planos o discos/huellas de colores («piedras» del río), cinta marcadora en el suelo y tarjetas de color.","etapa":"Educación Primaria – 3º curso","curso":"3.º","participantes":"20 (1 con disc. intelectual)","duracion":"12-15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Se beneficia de recorridos claros, separación cómoda entre apoyos, demostración previa y consignas breves.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: juego simbólico sencillo («cruzar el río») con distancia ajustable entre apoyos y ánimo positivo continuo.","tieneACS":true,"acs":"Adaptación de enseñanza (apoyos anchos y cercanos, demostración previa y pauta visual clara) y ACS (valorar el paso controlado de un apoyo a otro a su ritmo frente a la rapidez).","desarrollo":"Se colocan aros o discos planos de colores en el suelo simulando «piedras» sobre un río, separados a una distancia cómoda. Los alumnos cruzan el recorrido pisando dentro de cada aro de forma controlada, deteniéndose un instante en cada piedra antes de pasar a la siguiente sin perder la estabilidad.","variantes":"1) Cruzar siguiendo únicamente los aros de un color indicado. 2) Realizar el cruce de la mano de un compañero si se necesita apoyo extra.","consideraciones":"Ajustar la separación entre aros para que sea accesible y segura; evitar la prisa o la competición; ofrecer una demostración clara antes de iniciar.","detalleAci":"Adaptación de enseñanza con aros estables y demostración visual. ACS en evaluación: se valora mantener el equilibrio al pasar de un apoyo a otro a su ritmo.","imgKey":"act24","imgFile":"act24.webp","imgAlt":"Ilustración de la Actividad 24: El río de las piedras de colores — Equilibrio, adaptación para Intelectual."},{"id":25,"bloqueId":"equilibrio","bloque":"Equilibrio","capacidad":"Equilibrio (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 25","titulo":"La línea tranquila de equilibrio","objetivos":"Practicar el equilibrio dinámico en un recorrido lineal, predecible y tranquilo con apoyo visual y control del tiempo.","contenidos":"Capacidad perceptivo-motriz: Equilibrio dinámico. Caminata en línea con control postural; autorregulación y previsibilidad del entorno.","espacio":"Gimnasio o zona tranquila, ordenada y sin ruidos fuertes.","materiales":"Cinta adhesiva o cuerda plana pegada al suelo formando líneas rectas, conos suaves de inicio y fin, reloj visual (Time Timer).","etapa":"Educación Primaria – 4º curso","curso":"4.º","participantes":"20 (1 con TEA grado 1-2)","duracion":"12-15 min","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Requiere estructura clara, trayectoria predecible, espacio ordenado y bajo estímulo sensorial.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: línea recta visible y predecible con reloj visual para anticipar el tiempo y ritmo de avance libre.","tieneACS":false,"acs":"Adaptación de acceso/enseñanza (línea recta marcada en el suelo, inicio y fin claros, reloj visual y ambiente tranquilo sin ruidos bruscos). Sin ACS.","desarrollo":"Se pegan varias líneas rectas en el suelo con cinta o cuerda plana, con un cono de inicio y otro de fin. Cada alumno camina despacio a lo largo de la línea intentando mantener los pies sobre ella y los brazos extendidos para equilibrarse, volviendo por el lateral de forma tranquila mientras consulta el reloj visual.","variantes":"1) Caminar poniendo un pie justo delante del otro (talón-punta) en los tramos en que se sienta cómodo. 2) Realizar el trayecto en un carril propio sin cruces.","consideraciones":"Explicar el recorrido y el funcionamiento del reloj visual antes de comenzar; evitar silbatos estridentes o cambios repentinos; respetar el espacio personal y ofrecer pausa si aparece cansancio o saturación.","detalleAci":"Adaptación de acceso mediante línea recta visual en el suelo y reloj visual de anticipación. Mismos objetivos de equilibrio que el grupo.","imgKey":"act25","imgFile":"act25.webp","imgAlt":"Ilustración de la Actividad 25: La línea tranquila de equilibrio — Equilibrio, adaptación para TEA."},{"id":26,"bloqueId":"coordinacion","bloque":"Coordinación","capacidad":"Coordinación (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 26","titulo":"Pases al ritmo del cascabel","objetivos":"Mejorar la coordinación óculo-manual y dinámica mediante pases y recepciones rítmicas de un balón sonoro en pareja.","contenidos":"Capacidad perceptivo-motriz: Coordinación dinámica y óculo-manual. Lanzamientos y recepciones a ritmo constante; orientación auditiva.","espacio":"Gimnasio o pista lisa con espacio suficiente entre parejas.","materiales":"Balones sonoros con cascabel (o pelotas de espuma con cascabeles interiores), aros de referencia táctil en el suelo.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"24 (1 con disc. visual)","duracion":"12-15 min","discapacidadCategoria":"Visual","discapacidad":"Discapacidad visual (ceguera total / baja visión severa). Requiere balones sonoros, referencias verbales antes de lanzar y posición estable.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: balón sonoro con cascabel y aviso verbal rítmico antes de cada pase.","tieneACS":false,"acs":"Adaptación de acceso (balón sonoro, aro de posición fija y distancia corta). Sin adaptación curricular significativa.","desarrollo":"En parejas situadas a 2-3 metros de distancia dentro de sendos aros en el suelo, se pasan un balón sonoro intentando encadenar pases y recepciones fluidas. Antes de lanzar, el emisor da un aviso verbal («¡va!») y hace rodar o botar el balón suavemente hacia el compañero.","variantes":"1) Realizar el pase rodando el balón por el suelo con una sola mano o con dos. 2) Dar una palmada entre el lanzamiento y la recepción.","consideraciones":"Usar balones blandos y sonoros; avisar verbalmente en cada pase para anticipar la trayectoria; mantener la distancia corta y libre de obstáculos.","detalleAci":"Adaptación de acceso mediante balón sonoro y posición delimitada con aros. Mismos objetivos de coordinación que el grupo.","imgKey":"act26","imgFile":"act26.webp","imgAlt":"Ilustración de la Actividad 26: Pases al ritmo del cascabel — Coordinación, adaptación para Visual."},{"id":27,"bloqueId":"coordinacion","bloque":"Coordinación","capacidad":"Coordinación (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 27","titulo":"Circuito de pases y zig-zag adaptado","objetivos":"Desarrollar la coordinación óculo-manual y el control de desplazamientos encadenando conducción o pases con giros amplios.","contenidos":"Capacidad perceptivo-motriz: Coordinación dinámica general y óculo-manual. Control de balón y trayectorias en zig-zag.","espacio":"Pista polideportiva plana, amplia y con suelo liso.","materiales":"Conos grandes bien espaciados, pelotas ligeras de espuma o baloncesto adaptadas, aros planos o verticales de destino.","etapa":"Educación Primaria – 6º curso","curso":"6.º","participantes":"24 (1 con disc. motora)","duracion":"15 min","discapacidadCategoria":"Motora","discapacidad":"Discapacidad motora en miembros inferiores (usuario de silla de ruedas manual), con buena coordinación en miembros superiores.","duaPrincipio":"Acción y expresión","dua":"Múltiples formas de acción y expresión: cada estudiante adapta la conducción y los pases a su medio de desplazamiento (bote o transporte sobre el regazo en silla, o carrera con bote).","tieneACS":false,"acs":"Adaptación de acceso (conos separados con amplio radio de giro para silla de ruedas y pista lisa). Sin ACS.","desarrollo":"Se organizan 3 circuitos paralelos con conos separados ampliamente. Los alumnos avanzan en zig-zag controlando un balón (con bote o llevándolo sobre el regazo entre impulsos en silla de ruedas) y al llegar al final realizan un pase preciso a través de un aro o hacia un compañero.","variantes":"1) Realizar el recorrido por parejas haciendo pases laterales al avanzar. 2) Cambiar la mano de pase en cada vuelta.","consideraciones":"Dejar al menos 2,5 metros entre conos para permitir giros cómodos en silla de ruedas; priorizar la precisión y la fluidez sobre la velocidad.","detalleAci":"Adaptación de acceso mediante circuito amplio y liso apto para silla de ruedas. Mismos objetivos de coordinación.","imgKey":"act27","imgFile":"act27.webp","imgAlt":"Ilustración de la Actividad 27: Circuito de pases y zig-zag adaptado — Coordinación, adaptación para Motora."},{"id":28,"bloqueId":"coordinacion","bloque":"Coordinación","capacidad":"Coordinación (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 28","titulo":"Secuencia rítmica de tarjetas y manos","objetivos":"Trabajar la coordinación óculo-manual y el ritmo motor siguiendo secuencias visuales de gestos y percusión corporal.","contenidos":"Capacidad perceptivo-motriz: Coordinación dinámica y ritmo. Sincronización de movimientos de brazos y manos ante estímulos visuales.","espacio":"Gimnasio o sala luminosa y despejada.","materiales":"Tarjetas grandes con pictogramas de acción (palmadas, hombros, rodillas, manos arriba), pizarra o soporte visible y colchonetas individuales.","etapa":"Educación Primaria – 5º curso","curso":"5.º","participantes":"22 (1 con disc. auditiva)","duracion":"12-15 min","discapacidadCategoria":"Auditiva","discapacidad":"Discapacidad auditiva (hipoacusia severa o sordera). Requiere apoyos visuales directos y ritmo visual en lugar de música o silbato.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: secuencia de pictogramas visibles y marcaje rítmico visual con el brazo del docente.","tieneACS":false,"acs":"Adaptación de acceso (sustitución de ritmo musical o verbal por tarjetas visuales grandes y modelado frontal). Sin ACS.","desarrollo":"Colocados en semicírculo frente al docente sobre colchonetas individuales, todos siguen una secuencia de 4 movimientos mostrada con tarjetas grandes (1. Palmadas, 2. Hombros, 3. Rodillas, 4. Manos arriba). El docente señala cada tarjeta a un ritmo visual constante para que el grupo coordine el movimiento a la vez.","variantes":"1) Aumentar la velocidad de señalización de forma progresiva. 2) Un alumno pasa al frente para crear y dirigir una secuencia nueva de 4 tarjetas.","consideraciones":"Mantener una buena iluminación y visibilidad frontal; evitar dar la espalda al cambiar de tarjeta; asegurar que el ritmo sea claro visualmente.","detalleAci":"Adaptación de acceso mediante tarjetas visuales de gran formato y dirección visual del ritmo. Mismos objetivos de coordinación.","imgKey":"act28","imgFile":"act28.webp","imgAlt":"Ilustración de la Actividad 28: Secuencia rítmica de tarjetas y manos — Coordinación, adaptación para Auditiva."},{"id":29,"bloqueId":"coordinacion","bloque":"Coordinación","capacidad":"Coordinación (Capacidad Perceptivo-Motriz)","fecha":"18/12/2026","sesion":"Act. 29","titulo":"Encesta en la isla de colores","objetivos":"Mejorar la coordinación óculo-manual mediante lanzamientos sencillos de precisión hacia dianas amplias y diferenciadas por color.","contenidos":"Capacidad perceptivo-motriz: Coordinación óculo-manual. Lanzamiento con precisión adaptada y asociación visual de color.","espacio":"Gimnasio o patio cubierto.","materiales":"Cajas o aros de colores (rojo, azul, amarillo) en el suelo, saquitos o pelotas de espuma de los mismos colores y líneas de distancia graduables.","etapa":"Educación Primaria – 3º curso","curso":"3.º","participantes":"20 (1 con disc. intelectual)","duracion":"12-15 min","discapacidadCategoria":"Intelectual","discapacidad":"Discapacidad intelectual leve-moderada. Se beneficia de objetivos claros, dianas amplias y distancia de lanzamiento adaptable.","duaPrincipio":"Implicación","dua":"Múltiples formas de implicación: juego de puntería motivador con distintas líneas de distancia para que cada estudiante elija su reto.","tieneACS":true,"acs":"Adaptación de enseñanza (dianas grandes y código de color directo) y ACS (valorar la coordinación y el intento controlado frente al número de aciertos).","desarrollo":"Se colocan tres cajas o aros grandes de colores (rojo, azul y amarillo) frente a las filas de lanzamiento. Cada alumno recibe un saquito o pelota de espuma y debe lanzarlo de forma coordinada hacia el recipiente de su mismo color desde la línea que prefiera (2, 3 o 4 metros).","variantes":"1) Lanzar con la mano no dominante. 2) Realizar el lanzamiento en pareja alternando turnos.","consideraciones":"Explicar la consigna de forma directa («el rojo al aro rojo»); permitir acercarse a la línea más próxima; reforzar positivamente cada lanzamiento controlado.","detalleAci":"Adaptación de enseñanza con dianas amplias por color y ACS en evaluación: se valora la coordinación del gesto y la participación.","imgKey":"act29","imgFile":"act29.webp","imgAlt":"Ilustración de la Actividad 29: Encesta en la isla de colores — Coordinación, adaptación para Intelectual."}];
+  var ACT30 = {"id":30,"bloqueId":"coordinacion","bloque":"Coordinación","capacidad":"Coordinación (Capacidad Perceptivo-Motriz) — Cuento motor","fecha":"17/12/2026","sesion":"Act. 30","titulo":"Caperucita Roja y el bosque mágico (Cuento motor)","objetivos":"Mejorar la coordinación dinámica general y óculo-manual; desarrollar el equilibrio y la orientación espacial; favorecer la comprensión y el seguimiento de instrucciones; fomentar la participación, la autonomía y la interacción social.","contenidos":"Coordinación general y óculo-manual; equilibrio y orientación espacial; desplazamientos, saltos y lanzamientos; comprensión de instrucciones y participación grupal.","espacio":"Gimnasio escolar o pista polideportiva.","materiales":"Conos, aros, pelotas blandas, cajas, cestas, cuerdas, objetos de diferentes colores, líneas o marcas en el suelo y apoyos visuales/pictogramas.","etapa":"Educación Primaria, segundo ciclo (3.º curso)","curso":"3.º","participantes":"Grupo-clase (con alumnado con TEA)","duracion":"45-50 min aprox.","discapacidadCategoria":"TEA","discapacidad":"Trastorno del Espectro Autista (TEA). Puede presentar necesidades relacionadas con la comunicación, la interacción social, la anticipación, la comprensión de instrucciones o el procesamiento sensorial. Los apoyos varían en cada persona.","duaPrincipio":"Representación","dua":"Múltiples formas de representación: pictogramas, imágenes, demostraciones prácticas y señales visuales que indican qué hacer y en qué orden.","tieneACS":false,"acs":"No se plantea ACS. Adaptaciones metodológicas y de acceso (apoyos visuales, instrucciones simplificadas, anticipación y ajuste de materiales o tiempos).","detalleAcs":"En esta propuesta no se plantea una adaptación curricular significativa (ACS). La necesidad de una ACS debe determinarse individualmente a partir de la evaluación psicopedagógica y de las necesidades educativas del alumno o alumna.","adaptacionesTeaGenerales":["Anticipar la sesión y cada escena mediante una secuencia visual de actividades.","Dar instrucciones breves, claras, concretas y literales, y demostrar cada ejercicio antes de comenzar.","Mantener, siempre que sea posible, una estructura y un orden estables; avisar con antelación de los cambios y transiciones.","Utilizar colores, marcas en el suelo y pictogramas para señalar recorridos y objetivos.","Permitir realizar las actividades al propio ritmo y ofrecer pausas si aparecen señales de sobrecarga.","Evitar ruidos y estímulos sensoriales innecesarios; reforzar positivamente los logros y la participación."],"presentacion":{"historia":"Caperucita Roja tiene que llevar una cesta con comida a casa de su abuela, que vive al otro lado de un bosque. Para llegar hasta allí deberá superar diferentes retos y atravesar tres lugares mágicos: un camino lleno de obstáculos, un río encantado y, por último, el entorno de la casa de su abuela. En cada escena realizará actividades motrices que le ayudarán a desarrollar la coordinación, el equilibrio y la orientación espacial. Cuando consiga superar todos los retos, podrá entregar la cesta a su abuela y celebrar que ha completado la aventura.","inicio":"Antes de comenzar, se explica la historia al grupo y se muestra una secuencia visual con las tres escenas. El docente acompaña cada reto con una explicación breve y una demostración práctica.","imgKey":"act30_agenda","imgFile":"act30_agenda.webp","imgAlt":"Secuencia visual inicial y agenda del cuento motor Caperucita Roja y el bosque mágico (Actividad 30): 1. El camino del bosque, 2. El río encantado, 3. La casa de la abuela y Meta."},"escenas":[{"num":1,"titulo":"Escena 1: El camino del bosque","narrativa":"Caperucita comienza su camino hacia casa de su abuela, pero encuentra diferentes obstáculos que debe superar para continuar.","retosMotores":"1) Caminar entre conos haciendo zigzag (coordinación dinámica general). 2) Esquivar obstáculos colocados en el recorrido (coordinación dinámica general). 3) Agacharse para recoger objetos del suelo (coordinación general). 4) Caminar sobre líneas marcadas en el suelo (equilibrio y coordinación dinámica general).","adaptacionesTea":"Mostrar el recorrido mediante una imagen o demostración antes de realizarlo; marcar el camino con colores para indicar por dónde deben pasar; dar una instrucción cada vez y comprobar que se ha comprendido.","imgKey":"act30_escena1","imgFile":"act30_escena1.webp","imgAlt":"Ilustración de la Escena 1 del cuento motor: El camino del bosque, con zigzag entre conos, obstáculos, recogida de objetos y líneas de colores en el suelo."},{"num":2,"titulo":"Escena 2: El río encantado","narrativa":"Caperucita llega a un río que debe cruzar utilizando unas piedras mágicas. Para conseguirlo, tendrá que seguir el camino sin caer al agua.","retosMotores":"1) Caminar pisando aros colocados en el suelo (equilibrio). 2) Saltar de un aro a otro (coordinación dinámica general). 3) Transportar la cesta procurando que no caigan los alimentos (control motor y coordinación óculo-manual). 4) Seguir indicaciones de izquierda, derecha y delante (orientación espacial).","adaptacionesTea":"Colocar los aros en un orden fijo y claramente visible; utilizar tarjetas visuales para indicar cuándo caminar, saltar o transportar la cesta; permitir que cada alumno realice el recorrido a su propio ritmo.","imgKey":"act30_escena2","imgFile":"act30_escena2.webp","imgAlt":"Ilustración de la Escena 2 del cuento motor: El río encantado, cruzando aros como piedras mágicas mientras se transporta la cesta de alimentos con tarjetas visuales."},{"num":3,"titulo":"Escena 3: La casa de la abuela","narrativa":"Finalmente, Caperucita llega a casa de su abuela. Antes de entrar, debe organizar los alimentos que lleva en su cesta y superar sus últimas pruebas.","retosMotores":"1) Lanzar pelotas blandas a una caja (coordinación óculo-manual). 2) Recoger objetos y colocarlos en diferentes lugares (coordinación general y orientación espacial). 3) Seguir un pequeño recorrido con indicaciones de izquierda, derecha y delante (orientación espacial).","adaptacionesTea":"Utilizar cajas y objetos de colores para facilitar la identificación de los lugares; mostrar una imagen del resultado esperado para que se entienda el objetivo; anticipar el final de la prueba mediante una señal visual.","imgKey":"act30_escena3","imgFile":"act30_escena3.webp","imgAlt":"Ilustración de la Escena 3 del cuento motor: La casa de la abuela, lanzando pelotas blandas a cajas de colores y organizando alimentos en cestas."}],"cierre":{"titulo":"Cierre y vuelta a la calma","narrativa":"Caperucita consigue llegar a casa de su abuela, le entrega la cesta y celebra haber superado todos los retos del bosque. Para finalizar, el grupo realiza una breve vuelta a la calma y se repasa la secuencia visual, señalando las escenas que se han completado.","imgKey":"act30_cierre","imgFile":"act30_cierre.webp","imgAlt":"Ilustración del cierre de la Actividad 30: entrega de la cesta a la abuela, celebración, vuelta a la calma en círculo y repaso de la agenda visual con marcas completadas."}};
+
+  function getImgSrc(key) {
+    var val = IMAGES[key];
+    if (!val) return "";
+    if (val.indexOf("data:") === 0 || val.indexOf("http") === 0) return val;
+    return BASE_IMG_URL + val;
+  }
+
+  /* ================= UTILIDADES SEGURAS EN IFRAME ================= */
+  function safeGetStorage(k, fallback) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v !== null ? v : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function safeSetStorage(k, v) {
+    try {
+      window.localStorage.setItem(k, v);
+    } catch (e) {
+      /* Ignorar si el iframe de Google Sites bloquea localStorage */
+    }
+  }
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function formatNumberedItems(text) {
+    var parts = String(text || "").split(/(?=\b\d+\)\s)/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length > 1) {
+      return '<ol class="var-list">' + parts.map(function (p) {
+        return '<li>' + escHtml(p.replace(/^\d+\)\s*/, "")) + '</li>';
+      }).join("") + '</ol>';
+    }
+    return '<p>' + escHtml(text) + '</p>';
+  }
+  function duaCssKey(p) {
+    if (p.indexOf("Acción") === 0) return "Acción";
+    return p;
+  }
+  function duaHighlightClass(p) {
+    if (p === "Representación") return "hl-dua-rep";
+    if (p === "Acción y expresión") return "hl-dua-acc";
+    return "hl-dua-imp";
+  }
+
+  /* ================= ESTADO ================= */
+  var state = {
+    filteredActs: ACTIVITIES.slice(),
+    showStoryInList: true,
+    currentActId: null,
+    currentStoryStep: 0,
+    lastFocusEl: null,
+    fontScale: parseFloat(safeGetStorage("ef_font_scale", "1")) || 1,
+    theme: safeGetStorage("ef_theme", "light")
+  };
+
+  /* ================= APLICAR TEMA Y TAMAÑO DE TEXTO ================= */
+  function applyTheme(t) {
+    state.theme = (t === "dark") ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var btn = document.getElementById("btnTheme");
+    btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-pressed", state.theme === "dark" ? "true" : "false");
+    btn.setAttribute("title", state.theme === "dark" ? "Activar modo claro" : "Activar modo oscuro");
+    safeSetStorage("ef_theme", state.theme);
+  }
+  function applyFontScale(s) {
+    state.fontScale = Math.max(0.88, Math.min(1.3, Math.round(s * 100) / 100));
+    document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+    safeSetStorage("ef_font_scale", String(state.fontScale));
+  }
+  applyTheme(state.theme);
+  applyFontScale(state.fontScale);
+
+  /* ================= CONTADORES DINÁMICOS DE PORTADA ================= */
+  function renderStats() {
+    var all = ACTIVITIES.concat([ACT30]);
+    var blocks = {};
+    var discs = {};
+    var duas = {};
+    all.forEach(function (item) {
+      blocks[item.bloque] = true;
+      discs[item.discapacidadCategoria] = true;
+      duas[item.duaPrincipio] = true;
+    });
+    var stats = [
+      { n: all.length, l: "Actividades completas" },
+      { n: Object.keys(blocks).length, l: "Bloques de EF" },
+      { n: Object.keys(discs).length, l: "Perfiles (Disc. / TEA)" },
+      { n: Object.keys(duas).length, l: "Principios DUA" }
+    ];
+    document.getElementById("dynamicStats").innerHTML = stats.map(function (st) {
+      return '<div class="stat-card"><span class="stat-num">' + st.n + '</span><span class="stat-lbl">' + escHtml(st.l) + '</span></div>';
+    }).join("");
+  }
+
+  /* ================= BANNER INICIAL ACT. 30 ================= */
+  var bannerImg = document.getElementById("storyBannerImg");
+  bannerImg.src = getImgSrc(ACT30.presentacion.imgKey);
+  bannerImg.alt = ACT30.presentacion.imgAlt;
+
+  /* ================= FILTRADO COMBINABLE ================= */
+  function matchesFilters(item, q, fBloque, fDisc, fCurso, fDua, fAcs) {
+    if (fBloque && item.bloque !== fBloque) return false;
+    if (fDisc && item.discapacidadCategoria !== fDisc) return false;
+    if (fCurso && item.curso !== fCurso) return false;
+    if (fDua && item.duaPrincipio !== fDua) return false;
+    if (fAcs === "acceso" && item.tieneACS) return false;
+    if (fAcs === "acs" && !item.tieneACS) return false;
+    if (q) {
+      var haystack = [
+        item.titulo, item.bloque, item.capacidad, item.objetivos, item.contenidos,
+        item.materiales, item.espacio, item.discapacidad, item.discapacidadCategoria,
+        item.dua, item.acs, item.desarrollo || "", item.variantes || "",
+        item.consideraciones || "", item.detalleAci || "", item.detalleAcs || "",
+        item.presentacion ? item.presentacion.historia : "",
+        item.escenas ? item.escenas.map(function (e) { return e.titulo + " " + e.narrativa + " " + e.retosMotores; }).join(" ") : "",
+        "act " + item.id, "actividad " + item.id
+      ].join(" ").toLowerCase();
+      if (haystack.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function applyFilters() {
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    var fBloque = document.getElementById("fBloque").value;
+    var fDisc = document.getElementById("fDisc").value;
+    var fCurso = document.getElementById("fCurso").value;
+    var fDua = document.getElementById("fDua").value;
+    var fAcs = document.getElementById("fAcs").value;
+
+    state.filteredActs = ACTIVITIES.filter(function (a) {
+      return matchesFilters(a, q, fBloque, fDisc, fCurso, fDua, fAcs);
+    });
+    state.showStoryInList = matchesFilters(ACT30, q, fBloque, fDisc, fCurso, fDua, fAcs);
+
+    renderList();
+  }
+
+  function renderList() {
+    var totalShown = state.filteredActs.length + (state.showStoryInList ? 1 : 0);
+    document.getElementById("resultsCount").innerHTML =
+      'Mostrando <span>' + totalShown + '</span> de 30 actividades' +
+      (state.showStoryInList ? ' (incluye el cuento motor Act. 30)' : ' (Act. 30 oculta por los filtros actuales)');
+
+    /* Tarjeta destacada ancha de la Act. 30 */
+    var storySlot = document.getElementById("storyListCardSlot");
+    if (state.showStoryInList) {
+      storySlot.innerHTML =
+        '<article class="story-list-card" id="storyListCard" role="button" tabindex="0" aria-label="Abrir Actividad 30: Cuento motor Caperucita Roja y el bosque mágico">' +
+          '<div class="story-list-thumb">' +
+            '<img src="' + getImgSrc(ACT30.presentacion.imgKey) + '" alt="' + escHtml(ACT30.presentacion.imgAlt) + '" loading="lazy">' +
+          '</div>' +
+          '<div>' +
+            '<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.45rem;">' +
+              '<span class="pill-gold">⭐ Act. 30 · Cuento motor</span>' +
+              '<span class="tag" style="background:var(--c-story-bg);color:var(--c-story);border:1px solid var(--c-story);">Sesión completa · ' + escHtml(ACT30.duracion) + '</span>' +
+              '<span class="tag disc-TEA">TEA</span>' +
+              '<span class="tag dua-Representación">DUA: ' + escHtml(ACT30.duaPrincipio) + '</span>' +
+              '<span class="tag tag-acceso">Sin ACS</span>' +
+            '</div>' +
+            '<h3 style="margin:.15rem 0 .35rem;font-size:1.22rem;font-weight:850;">' + escHtml(ACT30.titulo) + '</h3>' +
+            '<p style="margin:0 0 .65rem;font-size:.9rem;color:var(--text-muted);">' + escHtml(ACT30.etapa) + ' · ' + escHtml(ACT30.participantes) + ' · 6 pasos interactivos con 5 ilustraciones originales (agenda visual, 3 escenas y cierre).</p>' +
+            '<span class="btn btn-story" style="pointer-events:none;">Explorar recorrido por pasos →</span>' +
+          '</div>' +
+        '</article>';
+      var slc = document.getElementById("storyListCard");
+      slc.addEventListener("click", function () { openStoryModal(0, slc); });
+      slc.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStoryModal(0, slc); }
+      });
+    } else {
+      storySlot.innerHTML = "";
+    }
+
+    /* Cuadrícula uniforme de Actividades 1 a 29 */
+    var grid = document.getElementById("activitiesGrid");
+    var heading = document.getElementById("gridHeading");
+    if (state.filteredActs.length === 0) {
+      heading.style.display = "none";
+      grid.innerHTML = state.showStoryInList ? "" :
+        '<div class="empty-state" style="grid-column:1/-1;">' +
+          '<p style="font-size:1.05rem;font-weight:700;margin:0 0 .4rem;">No hay actividades que coincidan con estos filtros.</p>' +
+          '<p style="margin:0 0 .9rem;">Prueba a cambiar el texto de búsqueda o limpiar los filtros seleccionados.</p>' +
+          '<button type="button" class="btn btn-primary" id="btnEmptyReset">Limpiar filtros</button>' +
+        '</div>';
+      var ber = document.getElementById("btnEmptyReset");
+      if (ber) ber.addEventListener("click", clearFilters);
+      return;
+    }
+    heading.style.display = "flex";
+    grid.innerHTML = state.filteredActs.map(function (a) {
+      var acsBadge = a.tieneACS
+        ? '<span class="tag tag-acs">Con ACS</span>'
+        : '<span class="tag tag-acceso">Acceso / enseñanza</span>';
+      return (
+        '<button type="button" class="card" data-act-id="' + a.id + '" aria-label="Abrir ficha de la Actividad ' + a.id + ': ' + escHtml(a.titulo) + '">' +
+          '<div class="card-stripe blk-' + a.bloqueId + '" aria-hidden="true"></div>' +
+          '<div class="card-thumb">' +
+            '<img src="' + getImgSrc(a.imgKey) + '" alt="' + escHtml(a.imgAlt) + '" loading="lazy">' +
+            '<span class="card-num-chip">Act. ' + a.id + '</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-meta-top">' +
+              '<span class="card-block-label blk-pill-' + a.bloqueId + '">' + escHtml(a.bloque) + '</span>' +
+              '<span style="color:var(--text-muted);">' + escHtml(a.curso) + ' Prim.</span>' +
+            '</div>' +
+            '<h3 class="card-title">' + escHtml(a.titulo) + '</h3>' +
+            '<div class="card-info-line">' +
+              '<span>⏱ ' + escHtml(a.duracion) + '</span>' +
+              '<span>👥 ' + escHtml(a.participantes.replace(/\s*\(.*\)/, "")) + '</span>' +
+            '</div>' +
+            '<div class="card-tags">' +
+              '<span class="tag disc-' + a.discapacidadCategoria + '">' + escHtml(a.discapacidadCategoria) + '</span>' +
+              '<span class="tag dua-' + duaCssKey(a.duaPrincipio) + '">DUA: ' + escHtml(a.duaPrincipio) + '</span>' +
+              acsBadge +
+            '</div>' +
+          '</div>' +
+        '</button>'
+      );
+    }).join("");
+
+    grid.querySelectorAll(".card").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = parseInt(btn.getAttribute("data-act-id"), 10);
+        openActivityModal(id, btn);
+      });
+    });
+  }
+
+  function clearFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("fBloque").value = "";
+    document.getElementById("fDisc").value = "";
+    document.getElementById("fCurso").value = "";
+    document.getElementById("fDua").value = "";
+    document.getElementById("fAcs").value = "";
+    applyFilters();
+  }
+
+  /* ================= MODAL DE FICHA (ACT. 1–29) ================= */
+  function openActivityModal(id, triggerEl) {
+    var a = ACTIVITIES.find(function (x) { return x.id === id; });
+    if (!a) return;
+    if (triggerEl) state.lastFocusEl = triggerEl;
+    state.currentActId = id;
+
+    var hdr = document.getElementById("actModalHeader");
+    hdr.style.borderTop = "6px solid var(--c-" + a.bloqueId + ")";
+
+    document.getElementById("actModalBadges").innerHTML =
+      '<span class="card-block-label blk-pill-' + a.bloqueId + '">Bloque: ' + escHtml(a.bloque) + '</span>' +
+      '<span class="tag disc-' + a.discapacidadCategoria + '">' + escHtml(a.discapacidadCategoria) + '</span>' +
+      '<span class="tag dua-' + duaCssKey(a.duaPrincipio) + '">DUA: ' + escHtml(a.duaPrincipio) + '</span>' +
+      (a.tieneACS ? '<span class="tag tag-acs">Con ACS</span>' : '<span class="tag tag-acceso">Solo acceso / enseñanza</span>');
+
+    document.getElementById("actModalTitle").textContent = "Actividad " + a.id + ": " + a.titulo;
+
+    var acsClass = a.tieneACS ? "hl-acs-yes" : "hl-acs-no";
+    var acsTitle = a.tieneACS ? "Adaptación de enseñanza + ACS" : "Solo adaptación de acceso / enseñanza (sin ACS)";
+
+    var body = document.getElementById("actModalBody");
+    body.innerHTML =
+      '<div class="meta-strip">' +
+        '<div class="meta-item"><span class="m-lbl">Capacidad</span><span class="m-val">' + escHtml(a.capacidad) + '</span></div>' +
+        '<div class="meta-item"><span class="m-lbl">Fecha</span><span class="m-val">' + escHtml(a.fecha) + '</span></div>' +
+        '<div class="meta-item"><span class="m-lbl">Sesión / Actividad</span><span class="m-val">' + escHtml(a.sesion) + ' (de 30)</span></div>' +
+        '<div class="meta-item"><span class="m-lbl">Etapa</span><span class="m-val">' + escHtml(a.etapa) + '</span></div>' +
+        '<div class="meta-item"><span class="m-lbl">N.º de participantes</span><span class="m-val">' + escHtml(a.participantes) + '</span></div>' +
+        '<div class="meta-item"><span class="m-lbl">Duración</span><span class="m-val">' + escHtml(a.duracion) + '</span></div>' +
+      '</div>' +
+
+      '<div class="detail-top-grid">' +
+        '<div>' +
+          '<div class="info-box"><h3>Objetivo/s</h3><p>' + escHtml(a.objetivos) + '</p></div>' +
+          '<div class="info-box"><h3>Contenido/s</h3><p>' + escHtml(a.contenidos) + '</p></div>' +
+          '<div class="info-box"><h3>Espacio</h3><p>' + escHtml(a.espacio) + '</p></div>' +
+          '<div class="info-box"><h3>Material/es</h3><p>' + escHtml(a.materiales) + '</p></div>' +
+          '<div class="info-box"><h3>Discapacidad / necesidad específica</h3><p>' + escHtml(a.discapacidad) + '</p></div>' +
+        '</div>' +
+        '<figure class="fig-box" style="margin:0;">' +
+          '<button type="button" class="fig-btn" data-zoom-key="' + a.imgKey + '" data-zoom-alt="' + escHtml(a.imgAlt) + '" aria-label="Ampliar ilustración de la Actividad ' + a.id + ' a pantalla completa">' +
+            '<img src="' + getImgSrc(a.imgKey) + '" alt="' + escHtml(a.imgAlt) + '">' +
+            '<span class="fig-zoom-hint">🔍 Ampliar</span>' +
+          '</button>' +
+          '<figcaption class="fig-cap">Representación gráfica original extraída de la ficha oficial (' + escHtml(a.sesion) + '). Pulsa la imagen para verla a pantalla completa.</figcaption>' +
+        '</figure>' +
+      '</div>' +
+
+      '<div class="highlight-grid">' +
+        '<div class="hl-card ' + duaHighlightClass(a.duaPrincipio) + '">' +
+          '<h3>Principio DUA único</h3>' +
+          '<span class="hl-pill">' + escHtml(a.duaPrincipio) + '</span>' +
+          '<p style="margin:0;font-size:.93rem;">' + escHtml(a.dua) + '</p>' +
+        '</div>' +
+        '<div class="hl-card ' + acsClass + '">' +
+          '<h3>Adaptación y ACS</h3>' +
+          '<span class="hl-pill">' + escHtml(acsTitle) + '</span>' +
+          '<p style="margin:0;font-size:.93rem;">' + escHtml(a.acs) + '</p>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="detail-sections">' +
+        '<div class="info-box"><h3>Desarrollo</h3><p>' + escHtml(a.desarrollo) + '</p></div>' +
+        '<div class="info-box"><h3>Variantes</h3>' + formatNumberedItems(a.variantes) + '</div>' +
+        '<div class="info-box"><h3>Consideraciones para estudiantes con discapacidad</h3><p>' + escHtml(a.consideraciones) + '</p></div>' +
+        '<div class="info-box"><h3>Detalle de ACIs</h3><p>' + escHtml(a.detalleAci) + '</p></div>' +
+      '</div>';
+
+    body.querySelectorAll("[data-zoom-key]").forEach(function (zb) {
+      zb.addEventListener("click", function () {
+        openLightbox(zb.getAttribute("data-zoom-key"), zb.getAttribute("data-zoom-alt"));
+      });
+    });
+
+    /* Botones Anterior / Siguiente sobre la lista filtrada (o todas si no está) */
+    var list = state.filteredActs.some(function (x) { return x.id === id; }) ? state.filteredActs : ACTIVITIES;
+    var pos = list.findIndex(function (x) { return x.id === id; });
+    var prevBtn = document.getElementById("actPrevBtn");
+    var nextBtn = document.getElementById("actNextBtn");
+    prevBtn.disabled = pos <= 0;
+    nextBtn.disabled = pos >= list.length - 1;
+    prevBtn.onclick = function () { if (pos > 0) openActivityModal(list[pos - 1].id); };
+    nextBtn.onclick = function () { if (pos < list.length - 1) openActivityModal(list[pos + 1].id); };
+
+    var modal = document.getElementById("activityModal");
+    modal.classList.add("open");
+    modal.scrollTop = 0;
+    document.body.classList.add("has-modal-open");
+    document.getElementById("actModalClose").focus();
+  }
+
+  function closeActivityModal() {
+    document.getElementById("activityModal").classList.remove("open");
+    document.body.classList.remove("has-modal-open");
+    state.currentActId = null;
+    if (state.lastFocusEl && typeof state.lastFocusEl.focus === "function") state.lastFocusEl.focus();
+  }
+
+  /* ================= MODAL INTERACTIVO ACT. 30 (6 PESTAÑAS, SIN TABLAS) ================= */
+  var STORY_STEPS = [
+    { short: "Datos y TEA", label: "Datos generales, DUA, adaptaciones TEA y ACS" },
+    { short: "Presentación", label: "Presentación de la historia y agenda visual" },
+    { short: "Escena 1", label: "Escena 1: El camino del bosque" },
+    { short: "Escena 2", label: "Escena 2: El río encantado" },
+    { short: "Escena 3", label: "Escena 3: La casa de la abuela" },
+    { short: "Cierre", label: "Cierre y vuelta a la calma" }
+  ];
+
+  function openStoryModal(stepIdx, triggerEl) {
+    if (triggerEl) state.lastFocusEl = triggerEl;
+    state.currentStoryStep = (typeof stepIdx === "number" && stepIdx >= 0 && stepIdx < STORY_STEPS.length) ? stepIdx : 0;
+    renderStoryModal();
+    var modal = document.getElementById("storyModal");
+    modal.classList.add("open");
+    modal.scrollTop = 0;
+    document.body.classList.add("has-modal-open");
+    document.getElementById("storyModalClose").focus();
+  }
+
+  function renderStoryModal() {
+    var s = state.currentStoryStep;
+    var tabsEl = document.getElementById("storyTabs");
+    tabsEl.innerHTML = STORY_STEPS.map(function (st, idx) {
+      return (
+        '<button type="button" class="step-tab" role="tab" id="stab-' + idx + '" aria-selected="' + (idx === s ? "true" : "false") + '" aria-label="' + escHtml(st.label) + '" data-step="' + idx + '">' +
+          '<span class="step-num">' + (idx + 1) + '</span>' +
+          '<span>' + escHtml(st.short) + '</span>' +
+        '</button>'
+      );
+    }).join("");
+    tabsEl.querySelectorAll(".step-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.currentStoryStep = parseInt(btn.getAttribute("data-step"), 10);
+        renderStoryModal();
+        document.getElementById("storyModal").scrollTop = 0;
+      });
+    });
+
+    document.getElementById("storyProgressBar").style.width = (((s + 1) / STORY_STEPS.length) * 100) + "%";
+
+    var panel = document.getElementById("storyPanel");
+    var html = "";
+
+    function figHtml(imgKey, imgAlt, cap) {
+      return (
+        '<figure class="story-big-fig">' +
+          '<button type="button" class="fig-btn" data-zoom-key="' + imgKey + '" data-zoom-alt="' + escHtml(imgAlt) + '" aria-label="Ampliar ilustración a pantalla completa">' +
+            '<img src="' + getImgSrc(imgKey) + '" alt="' + escHtml(imgAlt) + '">' +
+            '<span class="fig-zoom-hint">🔍 Ampliar ilustración</span>' +
+          '</button>' +
+          '<figcaption class="fig-cap">' + escHtml(cap) + '</figcaption>' +
+        '</figure>'
+      );
+    }
+
+    if (s === 0) {
+      html =
+        '<div class="meta-strip">' +
+          '<div class="meta-item"><span class="m-lbl">Capacidad</span><span class="m-val">' + escHtml(ACT30.capacidad) + '</span></div>' +
+          '<div class="meta-item"><span class="m-lbl">Fecha</span><span class="m-val">' + escHtml(ACT30.fecha) + '</span></div>' +
+          '<div class="meta-item"><span class="m-lbl">Sesión / Actividad</span><span class="m-val">' + escHtml(ACT30.sesion) + ' (de 30)</span></div>' +
+          '<div class="meta-item"><span class="m-lbl">Etapa</span><span class="m-val">' + escHtml(ACT30.etapa) + '</span></div>' +
+          '<div class="meta-item"><span class="m-lbl">N.º de participantes</span><span class="m-val">' + escHtml(ACT30.participantes) + '</span></div>' +
+          '<div class="meta-item"><span class="m-lbl">Duración</span><span class="m-val">' + escHtml(ACT30.duracion) + '</span></div>' +
+        '</div>' +
+        '<div class="detail-sections">' +
+          '<div class="info-box"><h3>Objetivo/s</h3><p>' + escHtml(ACT30.objetivos) + '</p></div>' +
+          '<div class="info-box"><h3>Contenido/s</h3><p>' + escHtml(ACT30.contenidos) + '</p></div>' +
+          '<div class="info-box"><h3>Espacio</h3><p>' + escHtml(ACT30.espacio) + '</p></div>' +
+          '<div class="info-box"><h3>Material/es</h3><p>' + escHtml(ACT30.materiales) + '</p></div>' +
+        '</div>' +
+        '<div class="info-box"><h3>Discapacidad / necesidad específica</h3><p>' + escHtml(ACT30.discapacidad) + '</p></div>' +
+        '<div class="highlight-grid">' +
+          '<div class="hl-card ' + duaHighlightClass(ACT30.duaPrincipio) + '">' +
+            '<h3>Principio DUA único</h3>' +
+            '<span class="hl-pill">' + escHtml(ACT30.duaPrincipio) + '</span>' +
+            '<p style="margin:0;font-size:.93rem;">' + escHtml(ACT30.dua) + '</p>' +
+          '</div>' +
+          '<div class="hl-card hl-acs-no">' +
+            '<h3>Adaptación y ACS</h3>' +
+            '<span class="hl-pill">Sin ACS · Adaptaciones metodológicas y de acceso</span>' +
+            '<p style="margin:0 0 .45rem;font-size:.93rem;">' + escHtml(ACT30.acs) + '</p>' +
+            '<p style="margin:0;font-size:.86rem;color:var(--text-muted);"><strong>Detalle sobre ACS:</strong> ' + escHtml(ACT30.detalleAcs) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="story-tea-box">' +
+          '<h3>Adaptaciones metodológicas específicas para alumnado con TEA</h3>' +
+          '<ul class="tea-list">' + ACT30.adaptacionesTeaGenerales.map(function (b) { return '<li>' + escHtml(b) + '</li>'; }).join("") + '</ul>' +
+        '</div>';
+    } else if (s === 1) {
+      html =
+        '<div class="info-box" style="border-left:5px solid var(--c-story);">' +
+          '<h3>Presentación de la historia</h3>' +
+          '<p>' + escHtml(ACT30.presentacion.historia) + '</p>' +
+        '</div>' +
+        '<div class="info-box">' +
+          '<h3>Inicio de la sesión</h3>' +
+          '<p>' + escHtml(ACT30.presentacion.inicio) + '</p>' +
+        '</div>' +
+        figHtml(ACT30.presentacion.imgKey, ACT30.presentacion.imgAlt, "Secuencia / agenda visual inicial del cuento motor (Actividad 30). Pulsa para ampliar.");
+    } else if (s >= 2 && s <= 4) {
+      var esc = ACT30.escenas[s - 2];
+      html =
+        '<div class="info-box" style="border-left:5px solid var(--c-gold);">' +
+          '<h3>' + escHtml(esc.titulo) + '</h3>' +
+          '<p>' + escHtml(esc.narrativa) + '</p>' +
+        '</div>' +
+        '<div class="info-box">' +
+          '<h3>Retos motores</h3>' +
+          formatNumberedItems(esc.retosMotores) +
+        '</div>' +
+        '<div class="story-tea-box">' +
+          '<h3>Adaptaciones para TEA</h3>' +
+          '<p style="margin:0;font-size:.93rem;">' + escHtml(esc.adaptacionesTea) + '</p>' +
+        '</div>' +
+        figHtml(esc.imgKey, esc.imgAlt, esc.titulo + " — Cuento motor «Caperucita Roja y el bosque mágico». Pulsa para ampliar.");
+    } else {
+      html =
+        '<div class="info-box" style="border-left:5px solid var(--c-story);">' +
+          '<h3>' + escHtml(ACT30.cierre.titulo) + '</h3>' +
+          '<p>' + escHtml(ACT30.cierre.narrativa) + '</p>' +
+        '</div>' +
+        '<div class="story-tea-box">' +
+          '<h3>Recordatorio de cierre para alumnado con TEA</h3>' +
+          '<p style="margin:0;font-size:.93rem;">Se repasa la agenda visual señalando cada escena completada hasta la marca de <strong>FIN</strong>, anticipando el cierre de la sesión y reforzando positivamente la participación.</p>' +
+        '</div>' +
+        figHtml(ACT30.cierre.imgKey, ACT30.cierre.imgAlt, "Cierre de la sesión: llegada, entrega de la cesta, vuelta a la calma y repaso de la agenda visual. Pulsa para ampliar.");
+    }
+
+    panel.innerHTML = html;
+    panel.querySelectorAll("[data-zoom-key]").forEach(function (zb) {
+      zb.addEventListener("click", function () {
+        openLightbox(zb.getAttribute("data-zoom-key"), zb.getAttribute("data-zoom-alt"));
+      });
+    });
+
+    document.getElementById("storyPrevBtn").disabled = (s === 0);
+    document.getElementById("storyNextBtn").disabled = (s === STORY_STEPS.length - 1);
+  }
+
+  function closeStoryModal() {
+    document.getElementById("storyModal").classList.remove("open");
+    document.body.classList.remove("has-modal-open");
+    if (state.lastFocusEl && typeof state.lastFocusEl.focus === "function") state.lastFocusEl.focus();
+  }
+
+  /* ================= LIGHTBOX ================= */
+  function openLightbox(key, altText) {
+    var lb = document.getElementById("lightbox");
+    var img = document.getElementById("lightboxImg");
+    img.src = getImgSrc(key);
+    img.alt = altText || "";
+    document.getElementById("lightboxCaption").textContent = altText || "";
+    lb.classList.add("open");
+    document.getElementById("lightboxClose").focus();
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+
+  /* ================= EVENTOS ================= */
+  document.getElementById("btnTop").addEventListener("click", function () {
+    document.getElementById("hero-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("btnNavStory").addEventListener("click", function () {
+    openStoryModal(0, this);
+  });
+  document.getElementById("btnOpenStoryMain").addEventListener("click", function () {
+    openStoryModal(0, this);
+  });
+  document.getElementById("storyBannerImgBtn").addEventListener("click", function () {
+    openStoryModal(1, this);
+  });
+  document.getElementById("storyBannerImgBtn").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStoryModal(1, this); }
+  });
+  document.querySelectorAll("[data-story-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openStoryModal(parseInt(btn.getAttribute("data-story-step"), 10), btn);
+    });
+  });
+  document.getElementById("btnNavGrid").addEventListener("click", function () {
+    document.getElementById("filters-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("btnFontDec").addEventListener("click", function () { applyFontScale(state.fontScale - 0.08); });
+  document.getElementById("btnFontReset").addEventListener("click", function () { applyFontScale(1); });
+  document.getElementById("btnFontInc").addEventListener("click", function () { applyFontScale(state.fontScale + 0.08); });
+  document.getElementById("btnTheme").addEventListener("click", function () {
+    applyTheme(state.theme === "dark" ? "light" : "dark");
+  });
+  document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("actPrintBtn").addEventListener("click", function () { window.print(); });
+  document.getElementById("storyPrintBtn").addEventListener("click", function () { window.print(); });
+
+  document.getElementById("searchInput").addEventListener("input", applyFilters);
+  ["fBloque", "fDisc", "fCurso", "fDua", "fAcs"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", applyFilters);
+  });
+  document.getElementById("btnClearFilters").addEventListener("click", clearFilters);
+
+  document.getElementById("actModalClose").addEventListener("click", closeActivityModal);
+  document.getElementById("actCloseFootBtn").addEventListener("click", closeActivityModal);
+  document.getElementById("activityModal").addEventListener("click", function (e) {
+    if (e.target === this) closeActivityModal();
+  });
+
+  document.getElementById("storyModalClose").addEventListener("click", closeStoryModal);
+  document.getElementById("storyCloseFootBtn").addEventListener("click", closeStoryModal);
+  document.getElementById("storyModal").addEventListener("click", function (e) {
+    if (e.target === this) closeStoryModal();
+  });
+  document.getElementById("storyPrevBtn").addEventListener("click", function () {
+    if (state.currentStoryStep > 0) {
+      state.currentStoryStep--;
+      renderStoryModal();
+      document.getElementById("storyModal").scrollTop = 0;
+    }
+  });
+  document.getElementById("storyNextBtn").addEventListener("click", function () {
+    if (state.currentStoryStep < STORY_STEPS.length - 1) {
+      state.currentStoryStep++;
+      renderStoryModal();
+      document.getElementById("storyModal").scrollTop = 0;
+    }
+  });
+
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox").addEventListener("click", function (e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  /* Navegación por teclado global */
+  document.addEventListener("keydown", function (e) {
+    var lbOpen = document.getElementById("lightbox").classList.contains("open");
+    var actOpen = document.getElementById("activityModal").classList.contains("open");
+    var storyOpen = document.getElementById("storyModal").classList.contains("open");
+
+    if (e.key === "Escape") {
+      if (lbOpen) { closeLightbox(); return; }
+      if (actOpen) { closeActivityModal(); return; }
+      if (storyOpen) { closeStoryModal(); return; }
+    }
+    if (lbOpen) return;
+
+    if (actOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      var list = state.filteredActs.some(function (x) { return x.id === state.currentActId; }) ? state.filteredActs : ACTIVITIES;
+      var pos = list.findIndex(function (x) { return x.id === state.currentActId; });
+      if (e.key === "ArrowLeft" && pos > 0) openActivityModal(list[pos - 1].id);
+      if (e.key === "ArrowRight" && pos < list.length - 1) openActivityModal(list[pos + 1].id);
+    } else if (storyOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      if (e.key === "ArrowLeft" && state.currentStoryStep > 0) {
+        state.currentStoryStep--;
+        renderStoryModal();
+        document.getElementById("storyModal").scrollTop = 0;
+      }
+      if (e.key === "ArrowRight" && state.currentStoryStep < STORY_STEPS.length - 1) {
+        state.currentStoryStep++;
+        renderStoryModal();
+        document.getElementById("storyModal").scrollTop = 0;
+      }
+    }
+  });
+
+  /* ================= ARRANQUE ================= */
+  renderStats();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
